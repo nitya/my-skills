@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Weather board</title>
+  <style>
+    body { margin: 0; font: 18px/1.4 Helvetica, Arial, sans-serif; background: #f4f1ea; color: #222; }
+    header { padding: 32px 48px; background: #1f3b4d; color: #fff; }
+    h1 { margin: 0; font-size: 36px; }
+    main { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 40px 48px; }
+    .city { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .city b { display: block; font-size: 48px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header><h1>Weather board</h1><p>Seven-day means from the sample notebook</p></header>
+  <main>
+    <div class="city">Lisbon<b>21.6 °C</b>range 19–24</div>
+    <div class="city">Oslo<b>5.6 °C</b>range 3–8</div>
+    <div class="city">Nairobi<b>24.9 °C</b>range 23–27</div>
+  </main>
+</body>
+</html>

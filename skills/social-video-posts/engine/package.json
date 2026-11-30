@@ -1,0 +1,16 @@
+{
+  "name": "social-video-posts-engine",
+  "private": true,
+  "type": "module",
+  "description": "Renders themed MP4 social posts from a repo's saved notebook outputs and files. Run through cli.mjs.",
+  "bin": { "social-video-posts": "cli.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "setup": "node cli.mjs setup",
+    "demo": "node cli.mjs all --project ../examples/demo/social"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "playwright": "^1.56.0"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/nitya/my-skills/skills/social-video-posts/schemas/post.schema.json",
+  "title": "Social video post",
+  "description": "One post: a left column (eyebrow, headline, body, steps), a code editor that types real code from the repo, a terminal strip with saved printed output, and result cards. Times are in seconds from the start of the video.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "source", "duration", "headline", "beats"],
+  "definitions": {
+    "ref": { "type": "string", "minLength": 1, "description": "Source reference: nb:path.ipynb#cell-N[/text|/L3-L9|/image-0|/audio-0|/video-0|/output-0], file:path[#L10-L40], md:path#Heading, asset:path" },
+    "time": { "type": "number", "minimum": 0 },
+    "pos": { "type": "object", "additionalProperties": false, "properties": { "left": { "type": "number" }, "right": { "type": "number" }, "top": { "type": "number" }, "bottom": { "type": "number" } } },
+    "beat": {
+      "type": "object", "additionalProperties": false, "required": ["at"],
+      "properties": {
+        "at": { "$ref": "#/definitions/time", "description": "When this beat replaces the previous one in the editor" },
+        "tab": { "type": "integer", "minimum": 0, "description": "Index into tabs[] to highlight" },
+        "lang": { "enum": ["python", "js", "javascript", "ts", "typescript", "bash", "shell", "sh", "json", "prompt", "markdown", "md", "text"] },
+        "from": { "$ref": "#/definitions/ref", "description": "Where the code comes from. If code is omitted, it is loaded from here; if given, it is checked against it" },
+        "code": { "type": "string", "description": "What to type. Lines must be verbatim fragments of `from` (whitespace aside). Use … to mark a cut" },
+        "edited": { "type": "array", "items": { "type": "string" }, "description": "Lines you deliberately changed; skipped by the verbatim check. Explain why in the caption or README" },
+        "type": { "type": "array", "items": { "$ref": "#/definitions/time" }, "minItems": 1, "maxItems": 2, "description": "[start, end] of typing. End defaults to the theme's typing speed" }
+      }
+    },
+    "termRow": {
+      "type": "object", "additionalProperties": false, "required": ["at"],
+      "properties": {
+        "at": { "$ref": "#/definitions/time" }, "until": { "$ref": "#/definitions/time" },
+        "cmd": { "type": "string", "description": "A command line; <b>…</b> is highlighted" },
+        "out": { "type": "string", "description": "Literal output text (prefer from + match)" },
+        "from": { "$ref": "#/definitions/ref", "description": "Copy a printed line from this saved output" },
+        "match": { "type": "string", "description": "Substring that picks the printed line" },
+        "cut": { "type": "array", "items": { "type": "string" }, "description": "Substrings to remove from the copied line" }
+      },
+      "oneOf": [{ "required": ["cmd"] }, { "required": ["out"] }, { "required": ["from", "match"] }]
+    },
+    "media": {
+      "type": "object",
+      "properties": {
+        "src": { "$ref": "#/definitions/ref" }, "label": { "type": "string" }, "meta": { "type": "string" }, "chip": { "type": "string" },
+        "tag": { "type": "string" }, "at": { "$ref": "#/definitions/time" }, "accent": { "type": "boolean" },
+        "fit": { "enum": ["cover", "contain"] }, "focus": { "type": "string" }, "w": { "type": "number" }, "vw": { "type": "number" },
+        "wave": { "$ref": "#/definitions/ref" }, "text": { "type": "string" }, "size": { "type": "number" }
+      }
+    },
+    "result": {
+      "type": "object", "required": ["at", "kind"],
+      "properties": {
+        "at": { "$ref": "#/definitions/time" }, "until": { "$ref": "#/definitions/time" },
+        "kind": { "enum": ["image", "sequence", "grid", "compare", "wave", "transcript", "stats", "tiles", "lines", "quote"] },
+        "label": { "type": "string" }, "meta": { "type": "string" },
+        "pos": { "$ref": "#/definitions/pos" }, "vpos": { "$ref": "#/definitions/pos" },
+        "dim": { "type": "boolean", "description": "Dim the code while this card shows (default true)" },
+        "src": { "$ref": "#/definitions/ref" }, "h": { "type": "number" }, "vh": { "type": "number" }, "w": { "type": "number" }, "vw": { "type": "number" },
+        "chip": { "type": "string" }, "chipAccent": { "type": "boolean" }, "fit": { "enum": ["cover", "contain"] }, "focus": { "type": "string" },
+        "frames": { "type": "array", "items": { "$ref": "#/definitions/media" } },
+        "items": { "type": "array", "items": { "$ref": "#/definitions/media" } },
+        "cols": { "type": "integer" }, "vcols": { "type": "integer" }, "cell": { "type": "number" }, "vcell": { "type": "number" },
+        "pick": { "type": "integer" }, "pickAt": { "$ref": "#/definitions/time" }, "stagger": { "type": "number" },
+        "clip": { "$ref": "#/definitions/ref" }, "audioAt": { "$ref": "#/definitions/time" }, "bars": { "type": "integer" }, "vbars": { "type": "integer" },
+        "cueTexts": { "type": "array", "items": { "type": "string" } }, "cueStarts": { "type": "array", "items": { "type": "number" } },
+        "cueFrom": { "$ref": "#/definitions/ref", "description": "Saved script or printout the cue texts must be verbatim fragments of" },
+        "cueSize": { "type": "number" }, "vcueSize": { "type": "number" }, "cueNote": { "type": "string" }, "quote": { "type": "string" }, "staticProgress": { "type": "number" },
+        "from": { "$ref": "#/definitions/ref" }, "pattern": { "type": "string" }, "max": { "type": "integer" }, "speakerLabel": { "type": "string" },
+        "title": { "type": "string" }, "unit": { "type": "string" }, "decimals": { "type": "integer" },
+        "rows": { "type": "array", "items": { "type": "object", "required": ["label"], "properties": { "label": { "type": "string" }, "value": { "type": "number" }, "from": { "$ref": "#/definitions/ref" }, "match": { "type": "string" }, "pattern": { "type": "string" }, "alt": { "type": "boolean" } } } },
+        "match": { "type": "string" }, "text": { "type": "string" }, "size": { "type": "number" }, "vsize": { "type": "number" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "image" } } }, "then": { "required": ["src"] } },
+        { "if": { "properties": { "kind": { "const": "sequence" } } }, "then": { "required": ["frames"] } },
+        { "if": { "properties": { "kind": { "enum": ["grid", "compare", "tiles"] } } }, "then": { "required": ["items"] } },
+        { "if": { "properties": { "kind": { "const": "wave" } } }, "then": { "required": ["clip"] } },
+        { "if": { "properties": { "kind": { "const": "transcript" } } }, "then": { "required": ["from"] } },
+        { "if": { "properties": { "kind": { "const": "stats" } } }, "then": { "required": ["rows"] } },
+        { "if": { "properties": { "kind": { "const": "lines" } } }, "then": { "anyOf": [{ "required": ["from"] }, { "required": ["text"] }] } },
+        { "if": { "properties": { "kind": { "const": "quote" } } }, "then": { "required": ["text"] } }
+      ]
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Must match the file name" },
+    "title": { "type": "string", "description": "Shown in the review index" },
+    "source": { "type": "string", "description": "Human-readable origin, e.g. a notebook path. Shown in the index" },
+    "section": { "type": "string" },
+    "link": { "type": "string", "description": "URL used in captions" },
+    "duration": { "type": "number", "minimum": 3, "maximum": 90 },
+    "layouts": { "type": "array", "items": { "enum": ["h", "v"] } },
+    "eyebrow": { "type": "string" },
+    "headline": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 3 },
+    "headlineAccent": { "type": "integer", "description": "Index of a headline line to draw in the accent colour" },
+    "body": { "type": "string", "description": "One or two sentences. <b> and <i> allowed" },
+    "notice": { "type": ["string", "null"], "description": "Honesty line, e.g. 'From our saved run. Results vary.' null hides the default" },
+    "footer": { "type": "string" },
+    "steps": { "type": "array", "items": { "type": "string" }, "maxItems": 5 },
+    "vsteps": { "type": "array", "items": { "type": "string" }, "maxItems": 5, "description": "Shorter step labels for the vertical layout" },
+    "stepAt": { "type": "array", "items": { "$ref": "#/definitions/time" } },
+    "tabs": { "type": "array", "items": { "type": "string" } },
+    "beats": { "type": "array", "items": { "$ref": "#/definitions/beat" }, "minItems": 1 },
+    "terminal": { "type": "array", "items": { "$ref": "#/definitions/termRow" } },
+    "results": { "type": "array", "items": { "$ref": "#/definitions/result" } },
+    "audio": { "type": "object", "additionalProperties": false, "required": ["clip", "at"], "properties": { "clip": { "$ref": "#/definitions/ref" }, "at": { "$ref": "#/definitions/time" }, "volume": { "type": "number" } } },
+    "caption": { "type": "string", "description": "Caption file, relative to social/. Default captions/<id>.md" },
+    "notes": { "type": "array", "items": { "type": "string" }, "description": "Author notes (not rendered)" }
+  }
+}

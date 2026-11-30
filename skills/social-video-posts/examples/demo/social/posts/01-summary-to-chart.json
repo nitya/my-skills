@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../../schemas/post.schema.json",
+  "id": "01-summary-to-chart",
+  "title": "Three cities, one chart",
+  "source": "weather.ipynb",
+  "section": "cells 2 and 3",
+  "duration": 16,
+  "headline": ["Three cities,", "one chart."],
+  "headlineAccent": 1,
+  "body": "Summarise a week of temperatures, then draw them. Every number on screen is <b>saved output</b>.",
+  "steps": ["Summarise", "Chart"],
+  "stepAt": [0.9, 7.4],
+  "tabs": ["weather.ipynb"],
+  "beats": [
+    { "at": 0.9, "tab": 0, "lang": "python", "from": "nb:weather.ipynb#cell-2", "type": [1.2, 5.4] },
+    { "at": 7.4, "tab": 0, "lang": "python", "from": "nb:weather.ipynb#cell-3", "code": "chart = line_chart(CITIES, title=\"day 1 to 7 · °C\", size=(640, 400))\nchart.save(\"chart.svg\")", "type": [7.6, 9.4] }
+  ],
+  "terminal": [
+    { "at": 5.6, "cmd": "run <b>weather.ipynb</b> · cell 2" },
+    { "at": 5.9, "from": "nb:weather.ipynb#cell-2/text", "match": "warmest:" },
+    { "at": 9.6, "from": "nb:weather.ipynb#cell-3/text", "match": "saved chart.svg" }
+  ],
+  "results": [
+    { "at": 5.9, "until": 7.2, "kind": "lines", "from": "nb:weather.ipynb#cell-2/text", "max": 3, "w": 620, "vw": 860, "title": "printed by cell 2", "dim": true },
+    { "at": 9.9, "kind": "image", "src": "nb:weather.ipynb#cell-3/image-0", "h": 440, "vh": 560, "label": "chart.svg", "meta": "640 × 400", "chip": "saved output", "chipAccent": true }
+  ]
+}

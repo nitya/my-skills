@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/nitya/my-skills/skills/social-video-posts/themes/theme.schema.json",
+  "title": "Social video theme",
+  "description": "Design tokens. The engine maps colors to CSS variables (camelCase -> --kebab-case), fonts to @font-face rules from a per-user cache, and layout/motion to template settings. Themes inspired by a brand must say so in `inspiredBy` and cite their evidence in `sources`.",
+  "type": "object",
+  "required": ["name", "label", "colors", "fonts"],
+  "definitions": {
+    "color": { "type": "string", "pattern": "^(#[0-9A-Fa-f]{3,8}|rgba?\\([^)]*\\)|color-mix\\(.*\\))$" },
+    "file": { "type": "object", "additionalProperties": false, "required": ["url", "file"], "properties": { "url": { "type": "string" }, "file": { "type": "string" }, "weight": { "type": "string" }, "style": { "enum": ["normal", "italic"] } } },
+    "font": {
+      "type": "object", "required": ["family"], "additionalProperties": false,
+      "properties": {
+        "family": { "type": "string" },
+        "fallbacks": { "type": "array", "items": { "type": "string" } },
+        "files": { "type": "array", "items": { "$ref": "#/definitions/file" }, "description": "OFL (or similarly licensed) font files downloaded by `setup`" },
+        "license": { "type": "object", "properties": { "name": { "type": "string" }, "url": { "type": "string" }, "files": { "type": "array", "items": { "$ref": "#/definitions/file" } } } }
+      }
+    }
+  },
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "label": { "type": "string" },
+    "extends": { "type": "string", "description": "Another theme (name or path) to start from" },
+    "inspiredBy": { "type": "string", "description": "Plain statement, e.g. 'A Microsoft AI-inspired treatment, not an official brand specification'" },
+    "sources": { "type": "array", "items": { "type": "object", "required": ["what", "where"], "properties": { "what": { "type": "string" }, "where": { "type": "string" } } }, "description": "Evidence for each cue: what was taken, and from where (repo path or URL)" },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "colors": {
+      "type": "object",
+      "required": ["canvas", "surface", "paper", "text", "muted", "border", "accent", "onAccent", "highlight", "dot", "grid", "codeKeyword", "codeString", "codeComment", "codeNumber", "codeFunction", "terminalBg", "terminalFg", "terminalCmd", "terminalOut", "shadow"],
+      "additionalProperties": { "$ref": "#/definitions/color" },
+      "properties": {
+        "canvas": { "$ref": "#/definitions/color", "description": "Page background" },
+        "surface": { "$ref": "#/definitions/color", "description": "Editor tab bar, image placeholders, quiet fills" },
+        "paper": { "$ref": "#/definitions/color", "description": "Editor body and result cards" },
+        "text": { "$ref": "#/definitions/color", "description": "Headline and primary text" },
+        "muted": { "$ref": "#/definitions/color", "description": "Body, eyebrow, footer, meta text" },
+        "border": { "$ref": "#/definitions/color", "description": "Hairlines, line numbers, idle step rings" },
+        "accent": { "$ref": "#/definitions/color", "description": "Active step, active tab underline, caret, accent chips, wave progress" },
+        "onAccent": { "$ref": "#/definitions/color", "description": "Text on accent fills" },
+        "highlight": { "$ref": "#/definitions/color", "description": "Warm highlight (reserved for theme CSS / future cards)" },
+        "dot": { "$ref": "#/definitions/color", "description": "Eyebrow dot, footer rule, second speaker, warnings in the index" },
+        "alt": { "$ref": "#/definitions/color", "description": "Second bar colour in stats (defaults to dot)" },
+        "grid": { "$ref": "#/definitions/color", "description": "Background grid lines (use alpha)" },
+        "frame": { "$ref": "#/definitions/color", "description": "Thin inset frame (defaults to border)" },
+        "chipBg": { "$ref": "#/definitions/color" },
+        "codeKeyword": { "$ref": "#/definitions/color" }, "codeString": { "$ref": "#/definitions/color" }, "codeComment": { "$ref": "#/definitions/color" },
+        "codeNumber": { "$ref": "#/definitions/color" }, "codeFunction": { "$ref": "#/definitions/color" },
+        "terminalBg": { "$ref": "#/definitions/color" }, "terminalFg": { "$ref": "#/definitions/color" }, "terminalCmd": { "$ref": "#/definitions/color" }, "terminalOut": { "$ref": "#/definitions/color", "description": "Printed output lines and highlighted command parts" },
+        "shadow": { "$ref": "#/definitions/color", "description": "Base colour for soft shadows" }
+      }
+    },
+    "fonts": {
+      "type": "object", "required": ["display", "body", "mono"], "additionalProperties": false,
+      "properties": { "display": { "$ref": "#/definitions/font" }, "body": { "$ref": "#/definitions/font" }, "mono": { "$ref": "#/definitions/font" } }
+    },
+    "type": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "headlineSize": { "type": "number" }, "headlineWeight": { "type": "number" }, "headlineTracking": { "type": "string" },
+        "headlineCase": { "enum": ["none", "uppercase"] }, "headlineStyle": { "enum": ["normal", "italic"] },
+        "bodySize": { "type": "number" }, "eyebrowTracking": { "type": "string" }, "codeSize": { "type": "number" }, "codeLineHeight": { "type": "number" }
+      }
+    },
+    "layout": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "grid": { "type": "object", "additionalProperties": false, "properties": { "on": { "type": "boolean" }, "size": { "type": "number" } } },
+        "frame": { "type": "object", "additionalProperties": false, "properties": { "on": { "type": "boolean" }, "inset": { "type": "number" } } },
+        "background": { "type": "string", "description": "Extra CSS background-image layer(s) under the grid, e.g. a radial-gradient" },
+        "radius": { "type": "number" }, "cardRadius": { "type": "number" }, "pillRadius": { "type": "number" },
+        "shadow": { "type": "string", "description": "soft | hard | glow | none | any CSS box-shadow" },
+        "lights": { "type": "boolean", "description": "Window dots in the editor bar" },
+        "dotShape": { "enum": ["round", "square"] }
+      }
+    },
+    "motion": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "easing": { "enum": ["cubic", "quint", "sine", "back"] },
+        "typingCps": { "type": "number", "minimum": 5, "maximum": 200, "description": "Typing speed when a beat gives no end time" },
+        "enter": { "type": "number", "description": "Entrance travel in px" },
+        "caretHz": { "type": "number" },
+        "introScale": { "type": "number", "description": "Multiply entrance durations" }
+      }
+    },
+    "defaults": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "eyebrow": { "type": "string" }, "footer": { "type": "string" }, "notice": { "type": "string" } }
+    },
+    "css": { "type": "string", "description": "Extra CSS appended after the variables (use sparingly)" }
+  }
+}

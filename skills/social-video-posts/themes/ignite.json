@@ -1,0 +1,47 @@
+{
+  "$schema": "./theme.schema.json",
+  "name": "ignite",
+  "label": "Ignite-inspired",
+  "inspiredBy": "A Microsoft Ignite 2026-inspired treatment derived from the LAB663 repo's own banner and notebook headers, not an official event brand specification",
+  "sources": [
+    { "what": "Exact colours from the notebook header cards: navy gradient #07062e → #120c5c → #2a1a9e, cyan eyebrow #4de1ff with 3px tracking, green done-steps #3cf26b, muted text #cfd4ff, border #5a54c9, and a 6px rule linear-gradient(90deg,#3cf26b,#4de1ff,#6c4dff,#ff4fd8,#ff9f1c,#ffd23f); Segoe UI, 700 weight titles", "where": "microsoft/ignite26-LAB663 labs/core/05-make-it-better.ipynb cell 0 (same header pattern in the other labs/core notebooks)" },
+    { "what": "Corroboration: deep navy (#000838), neon green, cyan, magenta, yellow and orange stripes, white sans wordmark (sampled pixel colours)", "where": "microsoft/ignite26-LAB663 img/banner-ignite-26.png (README banner)" },
+    { "what": "Plus Jakarta Sans as an open-licensed stand-in for Segoe UI, and JetBrains Mono; both SIL OFL 1.1", "where": "https://github.com/google/fonts/tree/main/ofl" }
+  ],
+  "notes": [
+    "No Ignite logo or wordmark is reproduced. The six-colour rule along the top edge copies the notebook headers' rule.",
+    "Dark theme: white text on navy; green marks the active step and caret (as done-steps in the headers), cyan the eyebrow and code keywords, pink the dot."
+  ],
+  "colors": {
+    "canvas": "#07062E", "surface": "#120C5C", "paper": "#0C0940", "text": "#FFFFFF", "muted": "#CFD4FF", "border": "#3A35A0",
+    "accent": "#3CF26B", "onAccent": "#07062E", "highlight": "#FFD23F", "dot": "#FF4FD8", "alt": "#4DE1FF", "grid": "rgba(77, 225, 255, 0.055)",
+    "frame": "rgba(90, 84, 201, 0.55)", "chipBg": "rgba(7, 6, 46, 0.92)",
+    "codeKeyword": "#4DE1FF", "codeString": "#FFD23F", "codeComment": "#8E8CD8", "codeNumber": "#FF9F1C", "codeFunction": "#FF4FD8",
+    "terminalBg": "#04031C", "terminalFg": "#CFD4FF", "terminalCmd": "#FFFFFF", "terminalOut": "#3CF26B", "shadow": "#000000"
+  },
+  "fonts": {
+    "display": {
+      "family": "Plus Jakarta Sans", "fallbacks": ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
+      "files": [
+        { "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf", "file": "PlusJakartaSans.ttf", "weight": "200 800" },
+        { "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans-Italic%5Bwght%5D.ttf", "file": "PlusJakartaSans-Italic.ttf", "weight": "200 800", "style": "italic" }
+      ],
+      "license": { "name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt", "file": "OFL-PlusJakartaSans.txt" }] }
+    },
+    "body": { "family": "Plus Jakarta Sans", "fallbacks": ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"] },
+    "mono": {
+      "family": "JetBrains Mono", "fallbacks": ["Menlo", "Consolas", "monospace"],
+      "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf", "file": "JetBrainsMono.ttf", "weight": "100 800" }],
+      "license": { "name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt", "file": "OFL-JetBrainsMono.txt" }] }
+    }
+  },
+  "type": { "headlineSize": 70, "headlineWeight": 700, "headlineTracking": "-0.03em", "bodySize": 27, "eyebrowTracking": "0.25em", "codeSize": 20, "codeLineHeight": 33 },
+  "layout": {
+    "grid": { "on": true, "size": 64 },
+    "background": "linear-gradient(120deg, #07062E 0%, #120C5C 60%, #2A1A9E 100%)",
+    "frame": { "on": true, "inset": 28 }, "radius": 14, "cardRadius": 14, "shadow": "glow", "lights": true, "dotShape": "round"
+  },
+  "motion": { "easing": "quint", "typingCps": 32, "enter": 26, "caretHz": 2 },
+  "defaults": { "eyebrow": "MICROSOFT IGNITE 2026 · LAB663", "footer": "IGNITE 2026 · LAB663", "notice": "From our saved lab run. Results vary." },
+  "css": "#stage::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; z-index: 5; background: linear-gradient(90deg, #3CF26B, #4DE1FF, #6C4DFF, #FF4FD8, #FF9F1C, #FFD23F); }\n.eyebrow { color: #4DE1FF; }\n.headline span.hl { background: linear-gradient(90deg, #3CF26B, #4DE1FF); -webkit-background-clip: text; background-clip: text; color: transparent; }\n.tab.on::after { background: linear-gradient(90deg, #3CF26B, #4DE1FF); }"
+}
