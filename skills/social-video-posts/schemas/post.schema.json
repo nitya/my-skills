@@ -9,6 +9,7 @@
   "definitions": {
     "ref": { "type": "string", "minLength": 1, "description": "Source reference: nb:path.ipynb#cell-N[/text|/L3-L9|/image-0|/audio-0|/video-0|/output-0], file:path[#L10-L40], md:path#Heading, asset:path" },
     "time": { "type": "number", "minimum": 0 },
+    "crop": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 4, "maxItems": 4, "description": "[x0, y0, x1, y1] as fractions of the image: show only that region, zoomed to w (or h)" },
     "pos": { "type": "object", "additionalProperties": false, "properties": { "left": { "type": "number" }, "right": { "type": "number" }, "top": { "type": "number" }, "bottom": { "type": "number" } } },
     "beat": {
       "type": "object", "additionalProperties": false, "required": ["at"],
@@ -52,7 +53,8 @@
         "pos": { "$ref": "#/definitions/pos" }, "vpos": { "$ref": "#/definitions/pos" },
         "dim": { "type": "boolean", "description": "Dim the code while this card shows (default true)" },
         "src": { "$ref": "#/definitions/ref" }, "h": { "type": "number" }, "vh": { "type": "number" }, "w": { "type": "number" }, "vw": { "type": "number" },
-        "chip": { "type": "string" }, "chipAccent": { "type": "boolean" }, "fit": { "enum": ["cover", "contain"] }, "focus": { "type": "string" },
+        "chip": { "type": "string" }, "chipAccent": { "type": "boolean" },
+        "crop": { "$ref": "#/definitions/crop" }, "vcrop": { "$ref": "#/definitions/crop" }, "fit": { "enum": ["cover", "contain"] }, "focus": { "type": "string" },
         "frames": { "type": "array", "items": { "$ref": "#/definitions/media" } },
         "items": { "type": "array", "items": { "$ref": "#/definitions/media" } },
         "cols": { "type": "integer" }, "vcols": { "type": "integer" }, "cell": { "type": "number" }, "vcell": { "type": "number" },
@@ -89,7 +91,7 @@
     "layouts": { "type": "array", "items": { "enum": ["h", "v"] } },
     "eyebrow": { "type": "string" },
     "headline": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 3 },
-    "headlineAccent": { "type": "integer", "description": "Index of a headline line to draw in the accent colour" },
+    "headlineAccent": { "type": "integer", "description": "Index of a headline line to draw in the accent color" },
     "body": { "type": "string", "description": "One or two sentences. <b> and <i> allowed" },
     "notice": { "type": ["string", "null"], "description": "Honesty line, e.g. 'From our saved run. Results vary.' null hides the default" },
     "footer": { "type": "string" },

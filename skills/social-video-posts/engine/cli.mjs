@@ -131,7 +131,7 @@ const commands = {
     const files = {
       'social.config.json': JSON.stringify({
         $schema: relative(social, join(SKILL, 'schemas', 'config.schema.json')),
-        title: opts.title || `${basename(repo)} · social posts`, repo: '..', link: link || '', theme: opts.theme || 'neutral',
+        title: opts.title || `${basename(repo)} · social posts`, language: opts.language || 'en-US', repo: '..', link: link || '', theme: opts.theme || 'neutral',
         footer: (opts.footer || basename(repo)).toUpperCase(), notice: 'From our saved run. Results vary.',
         render: { fps: 30, layout: 'both', jobs: 3 }, hooks: [],
       }, null, 2) + '\n',

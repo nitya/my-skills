@@ -7,7 +7,7 @@ Link: https://github.com/nitya/my-skills/tree/main/skills/social-video-posts/exa
 
 What does a week of weather look like in Lisbon, Oslo and Nairobi?
 
-This short clip types two real cells from a tiny demo notebook: one summarises seven days of temperatures, the next draws them. Every number and the chart come from the notebook's saved output (sample data, not a forecast).
+This short clip types two real cells from a tiny demo notebook: one summarizes seven days of temperatures, the next draws them. Every number and the chart come from the notebook's saved output (sample data, not a forecast).
 
 It's the demo for a reusable skill that turns notebooks into short social videos without calling any model.
 

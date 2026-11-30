@@ -5,7 +5,7 @@ import { join, resolve, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validate } from './validate.mjs';
 import { Sources, parseRef, verbatimProblems } from '../../sources/index.mjs';
-import { analyseAudio, timeCues } from './media.mjs';
+import { analyzeAudio, timeCues } from './media.mjs';
 
 export async function loadProject(dir) {
   const social = resolve(dir || 'social');
@@ -55,7 +55,7 @@ export async function resolvePost(project, raw, theme, motion) {
   const clip = async (ref) => {
     if (!audio[ref]) {
       const m = await S.media(ref, 'audio');
-      audio[ref] = await analyseAudio(m.file, project.work);
+      audio[ref] = await analyzeAudio(m.file, project.work);
       files.audio[ref] = m.file;
     }
     return audio[ref];

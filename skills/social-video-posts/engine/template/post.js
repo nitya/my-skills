@@ -28,7 +28,7 @@
     return p;
   }
 
-  // ---------- syntax colouring ----------
+  // ---------- syntax coloring ----------
   const LANGS = {
     python: [/(#[^\n]*)|([rbfu]{0,2}"""[\s\S]*?(?:"""|$))|([rbfu]{0,2}"(?:\\.|[^"\\\n])*"?)|([rbfu]{0,2}'(?:\\.|[^'\\\n])*'?)|(\b(?:def|class|return|for|in|if|else|elif|with|as|import|from|None|True|False|and|or|not|lambda|async|await|try|except|finally|raise|yield|while|is|pass|break|continue|global)\b)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*(?=\())|(\.\.\.|…)/g, 'code'],
     js: [/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(`(?:\\.|[^`\\])*`?)|("(?:\\.|[^"\\\n])*"?)|('(?:\\.|[^'\\\n])*'?)|(\b(?:const|let|var|function|return|for|of|in|if|else|import|from|export|default|await|async|new|class|null|undefined|true|false|try|catch|throw|while)\b)|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_$][\w$]*(?=\())|(\.\.\.|…)/g, 'code'],
@@ -158,7 +158,22 @@
     const card = h('div', 'card');
     const obj = { r, card, update: () => {}, layout: null };
     const kind = r.kind;
-    if (kind === 'image') {
+    if (kind === 'image' && r.crop) {
+      // Show only part of the image: crop = [x0, y0, x1, y1] as fractions. Sized by w (or h) once the image has decoded.
+      const [x0, y0, x1, y1] = pick(r, 'crop');
+      const box = h('div', 'pic'); box.style.cssText += 'position:relative;overflow:hidden;';
+      const el = img(r.url); el.style.cssText += 'position:absolute;max-width:none;border-radius:0;';
+      box.append(el); card.append(box, meta(r.label, r.meta));
+      if (r.chip) card.append(h('div', 'chip' + (r.chipAccent ? ' accent' : ''), esc(r.chip)));
+      obj.layout = () => {
+        const ratio = ((y1 - y0) * el.naturalHeight) / ((x1 - x0) * el.naturalWidth);
+        const W = pick(r, 'w', null) ?? pick(r, 'h', 560) / ratio; const H = W * ratio;
+        const iw = W / (x1 - x0); const ih = iw * (el.naturalHeight / el.naturalWidth);
+        box.style.width = W + 'px'; box.style.height = H + 'px';
+        el.style.width = iw + 'px'; el.style.height = ih + 'px'; el.style.left = -x0 * iw + 'px'; el.style.top = -y0 * ih + 'px';
+        card.querySelector('.meta').style.width = W + 'px';
+      };
+    } else if (kind === 'image') {
       card.append(img(r.url, { h: pick(r, 'h', r.w ? null : 560), w: pick(r, 'w', null), fit: r.fit, focus: r.focus }), meta(r.label, r.meta));
       if (r.chip) card.append(h('div', 'chip' + (r.chipAccent ? ' accent' : ''), esc(r.chip)));
     } else if (kind === 'sequence') {

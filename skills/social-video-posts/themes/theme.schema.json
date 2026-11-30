@@ -41,14 +41,14 @@
         "onAccent": { "$ref": "#/definitions/color", "description": "Text on accent fills" },
         "highlight": { "$ref": "#/definitions/color", "description": "Warm highlight (reserved for theme CSS / future cards)" },
         "dot": { "$ref": "#/definitions/color", "description": "Eyebrow dot, footer rule, second speaker, warnings in the index" },
-        "alt": { "$ref": "#/definitions/color", "description": "Second bar colour in stats (defaults to dot)" },
+        "alt": { "$ref": "#/definitions/color", "description": "Second bar color in stats (defaults to dot)" },
         "grid": { "$ref": "#/definitions/color", "description": "Background grid lines (use alpha)" },
         "frame": { "$ref": "#/definitions/color", "description": "Thin inset frame (defaults to border)" },
         "chipBg": { "$ref": "#/definitions/color" },
         "codeKeyword": { "$ref": "#/definitions/color" }, "codeString": { "$ref": "#/definitions/color" }, "codeComment": { "$ref": "#/definitions/color" },
         "codeNumber": { "$ref": "#/definitions/color" }, "codeFunction": { "$ref": "#/definitions/color" },
         "terminalBg": { "$ref": "#/definitions/color" }, "terminalFg": { "$ref": "#/definitions/color" }, "terminalCmd": { "$ref": "#/definitions/color" }, "terminalOut": { "$ref": "#/definitions/color", "description": "Printed output lines and highlighted command parts" },
-        "shadow": { "$ref": "#/definitions/color", "description": "Base colour for soft shadows" }
+        "shadow": { "$ref": "#/definitions/color", "description": "Base color for soft shadows" }
       }
     },
     "fonts": {

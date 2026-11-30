@@ -42,6 +42,7 @@ async function openPage(browser, css, data) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(pathToFileURL(join(TEMPLATE, 'index.html')).href);
   await page.addStyleTag({ content: css });
+  await page.evaluate((lang) => { document.documentElement.lang = lang; }, data.language);
   const problems = await page.evaluate((d) => window.setup(d), data);
   if (errors.length) throw new Error(`template error: ${errors.join('; ')}`);
   return { page, problems };
@@ -72,7 +73,7 @@ export async function render(project, opts = {}) {
 
   async function one({ post, audio }, layout) {
     const name = post.id + (layout === 'v' ? '-vertical' : '');
-    const { page, problems } = await openPage(browser, css, { post, layout, audio, motion });
+    const { page, problems } = await openPage(browser, css, { post, layout, audio, motion, language: project.config.language || 'en-US' });
     report[post.id].layout[layout] = problems;
     for (const pr of problems) console.warn(`   ⚠️ ${name}: ${pr}`);
     try {

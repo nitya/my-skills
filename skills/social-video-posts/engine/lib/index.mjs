@@ -84,7 +84,7 @@ export async function buildIndex(project, opts = {}) {
     <details open><summary>Caption · ${esc(capFile)} · LinkedIn ${cap.stats.linkedinWords ?? '?'} words · X/Bluesky ${cap.stats.xChars ?? '?'} chars</summary><pre>${esc(caption)}</pre></details>
   </section>`).join('\n');
   await writeFile(join(project.out, 'index.html'), `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>
+<html lang="${esc(project.config.language || 'en-US')}"><head><meta charset="utf-8"><title>${esc(title)}</title>
 <style>
   body { margin: 0; padding: 48px; background: ${c.canvas}; color: ${c.text}; font: 17px/1.5 ${JSON.stringify(f.body.family)}, Georgia, serif; }
   h1 { font: ${theme.type?.headlineWeight ?? 400} 44px/1.1 ${JSON.stringify(f.display.family)}, Georgia, serif; margin: 0 0 8px; } h2 { font: ${theme.type?.headlineWeight ?? 400} 30px/1.2 ${JSON.stringify(f.display.family)}, Georgia, serif; margin: 0; }

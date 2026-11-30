@@ -1,4 +1,4 @@
-// ffmpeg / ffprobe helpers: run a process, probe a file, analyse an audio clip.
+// ffmpeg / ffprobe helpers: run a process, probe a file, analyze an audio clip.
 import { spawn, execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -34,7 +34,7 @@ export function probe(file) {
 
 // Duration, waveform peaks (0..1, `perSecond` per second) and speech segments ([start, end] from silencedetect).
 // Cached in .work/audio by content hash, so re-renders are quick.
-export async function analyseAudio(file, work, perSecond = 40) {
+export async function analyzeAudio(file, work, perSecond = 40) {
   const bytes = await readFile(file);
   const key = createHash('sha1').update(bytes).digest('hex').slice(0, 12);
   const cache = join(work, 'audio', `${key}.json`);

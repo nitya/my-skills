@@ -24,27 +24,43 @@ export async function listThemes() {
   return (await readdir(THEMES)).filter((f) => f.endsWith('.json') && f !== 'theme.schema.json').map((f) => f.replace(/\.json$/, '')).sort();
 }
 
+// Old built-in names still work, with a warning.
+export const ALIASES = { mai: 'microsoft-ai', foundry: 'microsoft-foundry', ignite: 'microsoft-ignite' };
+const warned = new Set();
+function canonical(spec) {
+  if (!ALIASES[spec]) return spec;
+  if (!warned.has(spec)) { warned.add(spec); console.warn(`   ⚠️ theme "${spec}" is deprecated; use "${ALIASES[spec]}"`); }
+  return ALIASES[spec];
+}
+
 async function readTheme(spec, base, seen = []) {
+  spec = canonical(spec);
   const file = /[\\/]|\.json$/.test(spec) ? (isAbsolute(spec) ? spec : resolve(base, spec)) : join(THEMES, `${spec}.json`);
   if (!existsSync(file)) throw new Error(`Theme "${spec}" not found (${file}). Built-in themes: ${(await listThemes()).join(', ')}`);
   if (seen.includes(file)) throw new Error(`Theme "extends" loop: ${[...seen, file].join(' -> ')}`);
   let theme;
   try { theme = JSON.parse(await readFile(file, 'utf8')); } catch (e) { throw new Error(`Theme ${file} is not valid JSON: ${e.message}`); }
-  if (theme.extends) theme = merge(await readTheme(theme.extends, dirname(file), [...seen, file]), theme);
+  if (theme.extends) { const parent = await readTheme(theme.extends, dirname(file), [...seen, file]); theme = merge(parent, { ...theme, name: theme.name || parent.name }); }
   return theme;
 }
 
-// Resolve the theme for a project: --theme (or config.theme, or "neutral"), then social/theme.json on top.
+// Resolve a project's theme:
+//   base   = --theme, else social/theme.json "extends", else social.config.json "theme", else "neutral"
+//   tokens = social/theme.json (partial colors/fonts/type/layout/motion/defaults), deep-merged on top
 export async function loadTheme(project, flag) {
-  const spec = flag || project.config.theme || 'neutral';
-  let theme = await readTheme(spec, project.social);
   const local = join(project.social, 'theme.json');
-  if (existsSync(local) && resolve(project.social, spec) !== local) {
-    const over = JSON.parse(await readFile(local, 'utf8'));
-    theme = merge(theme, over.extends ? merge(await readTheme(over.extends, project.social), over) : over);
+  let over = null;
+  if (existsSync(local)) {
+    try { over = JSON.parse(await readFile(local, 'utf8')); } catch (e) { throw new Error(`social/theme.json is not valid JSON: ${e.message}`); }
+  }
+  const spec = flag || over?.extends || project.config.theme || 'neutral';
+  let theme = await readTheme(spec, project.social);
+  if (over && (!flag || resolve(project.social, flag) !== local)) {
+    const { extends: _, ...tokens } = over;
+    theme = merge(theme, tokens);
   }
   delete theme.extends;
-  validate('theme', theme, `theme "${theme.name || spec}"`);
+  validate('theme', theme, `theme "${theme.name || spec}"${over ? ' with social/theme.json overrides' : ''}`);
   return theme;
 }
 

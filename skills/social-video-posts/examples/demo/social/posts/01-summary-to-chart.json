@@ -7,8 +7,8 @@
   "duration": 16,
   "headline": ["Three cities,", "one chart."],
   "headlineAccent": 1,
-  "body": "Summarise a week of temperatures, then draw them. Every number on screen is <b>saved output</b>.",
-  "steps": ["Summarise", "Chart"],
+  "body": "Summarize a week of temperatures, then draw them. Every number on screen is <b>saved output</b>.",
+  "steps": ["Summarize", "Chart"],
   "stepAt": [0.9, 7.4],
   "tabs": ["weather.ipynb"],
   "beats": [

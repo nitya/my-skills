@@ -1,0 +1,4 @@
+{
+  "extends": "neutral",
+  "colors": { "accent": "#0F766E", "codeKeyword": "#0F766E", "dot": "#D97706" }
+}

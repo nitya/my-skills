@@ -24,6 +24,14 @@ CLI="node $SKILL/engine/cli.mjs"
   badges, CSS, slides, screenshots) or public pages, cite each cue in the theme's `sources`, and set
   `inspiredBy`. Never invent official brand specs, logos or endorsements; don't draw logos.
 
+## Language
+
+Write every piece of generated copy (eyebrows, headlines, body, steps, notices, captions, alt text,
+review notes) in the project's `language` from `social.config.json` (BCP 47, default `"en-US"`, so
+American spelling: summarize, color, customize, behavior, center). A repo can set `"language": "en-GB"`
+or any other tag. Never change code, printed output, quoted notebook or source text, file names, or
+product names to match: those stay verbatim.
+
 ## Workflow
 
 1. **Check prerequisites.** `$CLI doctor`. If anything is missing, `$CLI setup` (installs engine
@@ -103,21 +111,43 @@ under ~70 columns (the check warns when a line overflows). Two terminal lines sh
 
 ## Themes
 
-`themes/*.json` are design tokens (schema: `themes/theme.schema.json`): colours by role (canvas,
+`themes/*.json` are design tokens (schema: `themes/theme.schema.json`): colors by role (canvas,
 surface, paper, text, muted, border, accent, onAccent, highlight, dot, grid, code*, terminal*,
-shadow), fonts (display/body/mono with OFL download URLs and licence), type scale, layout (grid,
+shadow), fonts (display/body/mono with OFL download URLs and license), type scale, layout (grid,
 frame, background layers, radii, shadow, editor lights, dot shape), motion (easing, typing speed,
 entrance distance, caret blink) and defaults (eyebrow, footer, notice). The engine maps them to CSS
-variables. `social/theme.json` (optional) is merged on top; it can `"extends": "mai"` and change a few tokens.
+variables.
 
-Built in: `neutral`, `mai` (Microsoft AI-inspired), `foundry` (Microsoft Foundry-inspired), `ignite`
-(Microsoft Ignite 2026-inspired). To derive a new one:
+**Standard themes** (pick one by name in `social.config.json` → `"theme"`):
+
+| Name | Treatment |
+| --- | --- |
+| `neutral` | Brand-free default |
+| `microsoft-ai` | Microsoft AI-inspired: parchment, walnut, deep teal; Source Serif 4 + Red Hat Mono |
+| `microsoft-foundry` | Microsoft Foundry-inspired: indigo from the supplied Foundry icon gradients; Open Sans + Cascadia Code |
+| `microsoft-ignite` | Microsoft Ignite 2026-inspired: navy, neon stripes sampled from the LAB663 banner |
+
+The old names `mai`, `foundry` and `ignite` still work as deprecated aliases.
+
+**Per-repo overrides.** Add `social/theme.json` with `extends` (a standard name or a path) and only
+the tokens you want to change. It is deep-merged on top, and the result is schema-validated:
+
+```json
+{ "extends": "microsoft-ignite",
+  "colors": { "accent": "#53F3FF", "onAccent": "#030940" },
+  "defaults": { "footer": "MY TEAM · IGNITE 2026" } }
+```
+
+Text defaults resolve as: theme `defaults` < `social.config.json` (`eyebrow`, `footer`, `notice`) < the post itself.
+
+`extends` there takes precedence over `social.config.json` → `theme`; `--theme` on the command line
+overrides both for one run (the repo's token overrides still apply). To derive a new theme:
 
 1. Look for the repo's own visual assets: README banner and badges, `assets/`, `img/`, SVG banners
    (read their hex codes), CSS, slide exports, screenshots. Check repo skills/guides for palette notes.
-2. Sample PNG colours if needed (any stdlib PNG reader; round and pick dominant swatches). Public
+2. Sample PNG colors if needed (any stdlib PNG reader; round and pick dominant swatches). Public
    product pages are fine too; cite the URL.
-3. Map colours to roles; check contrast (body text on canvas, text on accent, terminal text).
+3. Map colors to roles; check contrast (body text on canvas, text on accent, terminal text).
 4. Choose OFL fonts that approximate the look; say they're stand-ins.
 5. Write `sources` (what + where) and `notes` (what's approximate). Render a still and compare.
 

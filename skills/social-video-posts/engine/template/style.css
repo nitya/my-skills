@@ -1,4 +1,4 @@
-/* Layout only. Every colour, font and radius comes from the theme as a CSS variable (see engine/lib/theme.mjs). */
+/* Layout only. Every color, font and radius comes from the theme as a CSS variable (see engine/lib/theme.mjs). */
 :root {
   --canvas: #FAFAF7; --surface: #F1F1EE; --paper: #FFFFFF; --text: #1F2328; --muted: #57606A; --border: #D0D7DE;
   --accent: #0969DA; --on-accent: #FFFFFF; --highlight: #F2CC60; --dot: #CF222E; --grid: rgba(208, 215, 222, 0.3);

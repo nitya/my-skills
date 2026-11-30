@@ -17,7 +17,7 @@ skills/social-video-posts/
 │   ├── template/         index.html, post.js (time-driven frame renderer), style.css (CSS variables only)
 │   └── package.json      playwright, ajv (installed here, not in the target repo)
 ├── sources/index.mjs     reference adapters: nb:, file:, md:, asset: + the verbatim check
-├── themes/               theme.schema.json, neutral, mai, foundry, ignite
+├── themes/               theme.schema.json, neutral, microsoft-ai, microsoft-foundry, microsoft-ignite
 ├── schemas/              post.schema.json, config.schema.json
 └── examples/demo/        a tiny notebook with saved outputs + 2 posts + a hook, renders end to end
 ```
@@ -85,13 +85,44 @@ $CLI render --project social --post 02
 $CLI index --project social
 ```
 
+## Themes and overrides
+
+Standard themes: `neutral`, `microsoft-ai`, `microsoft-foundry` and
+`microsoft-ignite`. Each is an *inspired* treatment, not an official brand spec, and lists its
+sources in the JSON. Old names `mai`, `foundry`, `ignite` still work.
+
+Pick one in `social/social.config.json` (`"theme": "microsoft-ignite"`), then override any tokens in
+`social/theme.json`. Only the keys you give change; the rest come from the standard theme:
+
+```json
+{ "extends": "microsoft-ignite",
+  "colors": { "accent": "#53F3FF", "onAccent": "#030940" },
+  "defaults": { "footer": "MY TEAM · IGNITE 2026" } }
+```
+
+Text defaults resolve as: theme `defaults` < `social.config.json` (`eyebrow`, `footer`, `notice`) < the post itself.
+
+The demo uses this: `examples/demo/social/theme.json` extends `neutral` with a teal accent.
+
+## Theme assets
+
+`themes/assets/microsoft-foundry/` holds reference artwork supplied for the Foundry theme, SVG only:
+`foundry-color.svg` (full color, converted from the Illustrator source), `foundry-icon.svg` (18 px
+color icon), `foundry-fill.svg` and `foundry-stroke.svg` (white, for dark backgrounds). Themes take
+colors from them; the renderer never draws a logo.
+
+## Language
+
+Generated copy defaults to American English (`en-US`). Override per repo in `social/social.config.json`:
+`"language": "en-GB"`. Code and quoted source text are never respelled.
+
 ## Commands
 
 | Command | What it does |
 | --- | --- |
 | `doctor` | Checks Node, ffmpeg/ffprobe, Playwright + Chromium, Ajv, each theme's fonts (and `--project`) |
 | `setup` | `npm install` in `engine/`, Playwright Chromium, OFL fonts for every theme |
-| `init --project <repo>/social [--theme mai]` | Scaffolds `social/` (never overwrites) |
+| `init --project <repo>/social [--theme microsoft-ai]` | Scaffolds `social/` (never overwrites) |
 | `scan` | Every notebook cell with saved outputs, as `nb:` references; media files in the repo |
 | `themes` | Lists built-in themes |
 | `extract` | Resolves every reference in `posts/`, decodes notebook media into `.work/`, reports problems |
@@ -109,7 +140,7 @@ Options: `--project`, `--post <id,...>`, `--theme <name|path>`, `--layout h|v|bo
 ```text
 <repo>/social/
 ├── social.config.json   title, link, theme, default eyebrow/footer/notice, render settings, hooks
-├── theme.json           optional token overrides (can "extends": "mai")
+├── theme.json           optional token overrides (`"extends": "microsoft-ignite"` + partial tokens)
 ├── posts/<id>.json      one post each
 ├── captions/<id>.md     LinkedIn, X/Bluesky, alt text, hashtags
 ├── hooks/               optional pre-render scripts
@@ -128,7 +159,7 @@ template/ (setup(post), renderAt(t)) ◄───────┘─► Playwrigh
 ```
 
 `renderAt(t)` sets every style for second `t` with no CSS transitions or timers, so frames are
-deterministic. Audio is analysed with ffmpeg (peaks, and `silencedetect` for pauses that caption cues
+deterministic. Audio is analyzed with ffmpeg (peaks, and `silencedetect` for pauses that caption cues
 snap to). Nothing is transcribed or generated.
 
 ## Lessons carried over
@@ -143,8 +174,8 @@ From the pipeline this was generalized from (an MAI workshop's `social/` folder)
 - Caption cues come from pauses (`silencedetect`) or hand-set starts. No speech recognition.
 - Anything that needs building (a site to screenshot) belongs in a **hook** that writes to `.work/`.
 
-## Licence and fonts
+## License and fonts
 
-Code: see the repository licence. Fonts are downloaded at setup time from
-[google/fonts](https://github.com/google/fonts) under the SIL Open Font License 1.1, with their licence
+Code: see the repository license. Fonts are downloaded at setup time from
+[google/fonts](https://github.com/google/fonts) under the SIL Open Font License 1.1, with their license
 files, into a per-user cache. Themes are *inspired* treatments and are not official brand specifications.

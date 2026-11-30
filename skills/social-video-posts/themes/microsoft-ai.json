@@ -1,0 +1,154 @@
+{
+  "$schema": "./theme.schema.json",
+  "name": "microsoft-ai",
+  "label": "Microsoft AI (inspired)",
+  "inspiredBy": "A Microsoft AI-inspired treatment, not an official brand specification",
+  "sources": [
+    {
+      "what": "Palette roles (Parchment, Bone, Walnut, Cedar, Linen, Deep teal, Apricot, Faded rose, Slate lilac) and type direction (transitional serif, Red Hat Mono labels)",
+      "where": "microsoft-foundry/model-releases .github/skills/create-mai-banners/SKILL.md (added in #24) and microsoft-foundry/microsoft-ai-samples .github/skills/create-mai-banners/SKILL.md"
+    },
+    {
+      "what": "That skill's own source for the palette: a third-party analysis of microsoft.ai",
+      "where": "https://styles.refero.design/style/46781641-8afd-4b01-9f67-06046b6eda71"
+    },
+    {
+      "what": "Layout: left editorial column, rounded editor panel, deep-teal terminal, faint 48px grid, thin inset frame",
+      "where": "workshops/mai-multimodal-product-launch/social (the pipeline this skill generalizes)"
+    },
+    {
+      "what": "Source Serif 4 (stand-in for Bradford LL, as the banner skill suggests) and Red Hat Mono, both SIL OFL 1.1",
+      "where": "https://github.com/google/fonts/tree/main/ofl"
+    }
+  ],
+  "notes": [
+    "Core palette is parchment, walnut and deep teal; faded rose and apricot are quiet accents, as the banner skill advises.",
+    "No logos or wordmarks. Footers name the product area in plain text only."
+  ],
+  "colors": {
+    "canvas": "#FEF9ED",
+    "surface": "#F5F0E4",
+    "paper": "#FFFDF7",
+    "text": "#5D524B",
+    "muted": "#72675B",
+    "border": "#CEC7BC",
+    "accent": "#2E4D4D",
+    "onAccent": "#FEF9ED",
+    "highlight": "#FBD3BE",
+    "dot": "#8C5462",
+    "alt": "#8C5462",
+    "grid": "rgba(206, 199, 188, 0.28)",
+    "frame": "rgba(206, 199, 188, 0.7)",
+    "chipBg": "rgba(254, 249, 237, 0.94)",
+    "codeKeyword": "#2E4D4D",
+    "codeString": "#8C5462",
+    "codeComment": "#72675B",
+    "codeNumber": "#666583",
+    "codeFunction": "#2E4D4D",
+    "terminalBg": "#2E4D4D",
+    "terminalFg": "#F5F0E4",
+    "terminalCmd": "#FEF9ED",
+    "terminalOut": "#FBD3BE",
+    "shadow": "#5D524B"
+  },
+  "fonts": {
+    "display": {
+      "family": "Source Serif 4",
+      "fallbacks": [
+        "Lora",
+        "Georgia",
+        "serif"
+      ],
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/SourceSerif4%5Bopsz,wght%5D.ttf",
+          "file": "SourceSerif4.ttf",
+          "weight": "200 900"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/SourceSerif4-Italic%5Bopsz,wght%5D.ttf",
+          "file": "SourceSerif4-Italic.ttf",
+          "weight": "200 900",
+          "style": "italic"
+        }
+      ],
+      "license": {
+        "name": "SIL Open Font License 1.1",
+        "url": "https://openfontlicense.org",
+        "files": [
+          {
+            "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/OFL.txt",
+            "file": "OFL-SourceSerif4.txt"
+          }
+        ]
+      }
+    },
+    "body": {
+      "family": "Source Serif 4",
+      "fallbacks": [
+        "Lora",
+        "Georgia",
+        "serif"
+      ]
+    },
+    "mono": {
+      "family": "Red Hat Mono",
+      "fallbacks": [
+        "Menlo",
+        "monospace"
+      ],
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/redhatmono/RedHatMono%5Bwght%5D.ttf",
+          "file": "RedHatMono.ttf",
+          "weight": "300 700"
+        }
+      ],
+      "license": {
+        "name": "SIL Open Font License 1.1",
+        "url": "https://openfontlicense.org",
+        "files": [
+          {
+            "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/redhatmono/OFL.txt",
+            "file": "OFL-RedHatMono.txt"
+          }
+        ]
+      }
+    }
+  },
+  "type": {
+    "headlineSize": 76,
+    "headlineWeight": 400,
+    "headlineTracking": "-0.018em",
+    "bodySize": 29,
+    "eyebrowTracking": "0.14em",
+    "codeSize": 21,
+    "codeLineHeight": 34
+  },
+  "layout": {
+    "grid": {
+      "on": true,
+      "size": 48
+    },
+    "frame": {
+      "on": true,
+      "inset": 28
+    },
+    "radius": 20,
+    "cardRadius": 16,
+    "shadow": "soft",
+    "lights": true,
+    "dotShape": "round"
+  },
+  "motion": {
+    "easing": "cubic",
+    "typingCps": 24,
+    "enter": 22,
+    "caretHz": 1.6
+  },
+  "defaults": {
+    "eyebrow": "MAI MODELS",
+    "footer": "MICROSOFT AI · FOUNDRY",
+    "notice": "From our saved run. Every run is different."
+  }
+}
