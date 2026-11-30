@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/nitya/my-skills/skills/social-video-posts/schemas/config.schema.json",
+  "title": "social.config.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "description": "Shown on the review index" },
+    "language": { "type": "string", "pattern": "^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$", "default": "en-US", "description": "BCP 47 tag for all generated copy (headlines, body, steps, notices, captions, alt text). Default en-US (American spelling). Code, quoted source text and product names stay as written." },
+    "repo": { "type": "string", "description": "Repo root, relative to social/. Default '..'" },
+    "link": { "type": "string", "description": "Repo URL, for captions" },
+    "theme": { "type": "string", "description": "Standard theme name (neutral, microsoft-ai, microsoft-foundry, microsoft-ignite; old names mai, foundry, ignite still work) or a path to a theme JSON file" },
+    "eyebrow": { "type": "string", "description": "Default eyebrow for posts that don't set one" },
+    "footer": { "type": "string", "description": "Default footer text" },
+    "notice": { "type": "string", "description": "Default honesty line" },
+    "render": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "fps": { "type": "integer", "minimum": 12, "maximum": 60 }, "layout": { "enum": ["h", "v", "both"] }, "jobs": { "type": "integer", "minimum": 1 }, "crf": { "type": "integer", "minimum": 10, "maximum": 35 } }
+    },
+    "scan": { "type": "object", "additionalProperties": false, "properties": { "exclude": { "type": "array", "items": { "type": "string" }, "description": "Repo-relative folders to skip" } } },
+    "hooks": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "run"],
+        "properties": {
+          "name": { "type": "string" },
+          "run": { "type": "string", "description": "Shell command, run in social/ with SOCIAL_DIR, REPO_ROOT, WORK_DIR, SOCIAL_ENGINE set" },
+          "when": { "enum": ["pre-render"] },
+          "outputs": { "type": "array", "items": { "type": "string" }, "description": "Files (relative to social/) the hook must produce" }
+        }
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

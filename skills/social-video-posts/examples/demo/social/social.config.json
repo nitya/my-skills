@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/config.schema.json",
+  "title": "Weather demo · social posts",
+  "language": "en-US",
+  "repo": "..",
+  "link": "https://github.com/nitya/my-skills/tree/main/skills/social-video-posts/examples/demo",
+  "theme": "neutral",
+  "eyebrow": "DEMO · WEATHER NOTEBOOK",
+  "footer": "SOCIAL-VIDEO-POSTS · DEMO",
+  "notice": "Sample data, saved in the notebook.",
+  "render": {
+    "fps": 30,
+    "layout": "both",
+    "jobs": 2
+  },
+  "hooks": [
+    {
+      "name": "screenshot the weather board",
+      "run": "node hooks/shot-site.mjs",
+      "when": "pre-render",
+      "outputs": [
+        ".work/shots/site.png"
+      ]
+    }
+  ]
+}

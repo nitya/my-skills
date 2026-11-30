@@ -1,0 +1,156 @@
+{
+  "$schema": "./theme.schema.json",
+  "name": "microsoft-ignite",
+  "label": "Microsoft Ignite (inspired)",
+  "inspiredBy": "A Microsoft Ignite 2026-inspired treatment sampled from the ignite26-LAB663 repo's banner, not an official event brand specification",
+  "sources": [
+    {
+      "what": "Pixel samples (rows y=20 and y=100, run-length by color): navy canvas #030940 / #020A38, indigo #04034E, mid-blue #082485, violet #1B0DA1 and #2E0EB9, purple #310475; stripes green #5AFF3C (to #21FF72 at the top), cyan #53F3FF (#36F2FF), yellow #FCD115 (#FDD92C), orange #F8864F (#FA924A), magenta #F467C8 (#F655E3), coral #F25565 (#F7556A); wordmark #FFFFFF",
+      "where": "microsoft/ignite26-LAB663 img/banner-ignite-26.png (680x116, README banner)"
+    },
+    {
+      "what": "Corroborating hex in the lab notebook header cards: navy gradient #07062e, #120c5c, #2a1a9e; green #3cf26b, cyan #4de1ff, violet #6c4dff, magenta #ff4fd8, orange #ff9f1c, yellow #ffd23f; muted text #cfd4ff, border #5a54c9",
+      "where": "microsoft/ignite26-LAB663 labs/core/00..06-*.ipynb cell 0"
+    },
+    {
+      "what": "Plus Jakarta Sans (open stand-in for the banner's geometric sans) and JetBrains Mono, both SIL OFL 1.1",
+      "where": "https://github.com/google/fonts/tree/main/ofl"
+    }
+  ],
+  "notes": [
+    "Banner samples are primary; notebook-header hexes fill roles the banner doesn't show (muted text). Code comment color #8A8FD0 is a derived tint, not sampled.",
+    "No Ignite logo or wordmark is reproduced. The top-edge stripe uses the banner's stripe colors in left-to-right order.",
+    "Override per repo with social/theme.json: {\"extends\": \"microsoft-ignite\", \"colors\": {...}}."
+  ],
+  "colors": {
+    "canvas": "#030940",
+    "surface": "#04034E",
+    "paper": "#060645",
+    "text": "#FFFFFF",
+    "muted": "#CFD4FF",
+    "border": "#2A2A8C",
+    "accent": "#5AFF3C",
+    "onAccent": "#030940",
+    "highlight": "#FCD115",
+    "dot": "#F467C8",
+    "alt": "#53F3FF",
+    "grid": "rgba(83, 243, 255, 0.055)",
+    "frame": "rgba(46, 14, 185, 0.6)",
+    "chipBg": "rgba(3, 9, 64, 0.92)",
+    "codeKeyword": "#53F3FF",
+    "codeString": "#FCD115",
+    "codeComment": "#8A8FD0",
+    "codeNumber": "#F8864F",
+    "codeFunction": "#F467C8",
+    "terminalBg": "#020A38",
+    "terminalFg": "#CFD4FF",
+    "terminalCmd": "#FFFFFF",
+    "terminalOut": "#5AFF3C",
+    "shadow": "#000000"
+  },
+  "fonts": {
+    "display": {
+      "family": "Plus Jakarta Sans",
+      "fallbacks": [
+        "Segoe UI",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans%5Bwght%5D.ttf",
+          "file": "PlusJakartaSans.ttf",
+          "weight": "200 800"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans-Italic%5Bwght%5D.ttf",
+          "file": "PlusJakartaSans-Italic.ttf",
+          "weight": "200 800",
+          "style": "italic"
+        }
+      ],
+      "license": {
+        "name": "SIL Open Font License 1.1",
+        "url": "https://openfontlicense.org",
+        "files": [
+          {
+            "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt",
+            "file": "OFL-PlusJakartaSans.txt"
+          }
+        ]
+      }
+    },
+    "body": {
+      "family": "Plus Jakarta Sans",
+      "fallbacks": [
+        "Segoe UI",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "fallbacks": [
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ],
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+          "file": "JetBrainsMono.ttf",
+          "weight": "100 800"
+        }
+      ],
+      "license": {
+        "name": "SIL Open Font License 1.1",
+        "url": "https://openfontlicense.org",
+        "files": [
+          {
+            "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt",
+            "file": "OFL-JetBrainsMono.txt"
+          }
+        ]
+      }
+    }
+  },
+  "type": {
+    "headlineSize": 70,
+    "headlineWeight": 700,
+    "headlineTracking": "-0.03em",
+    "bodySize": 27,
+    "eyebrowTracking": "0.25em",
+    "codeSize": 20,
+    "codeLineHeight": 33
+  },
+  "layout": {
+    "grid": {
+      "on": true,
+      "size": 64
+    },
+    "background": "linear-gradient(100deg, #030939 0%, #04034E 45%, #082485 80%, #2E0EB9 100%)",
+    "frame": {
+      "on": true,
+      "inset": 28
+    },
+    "radius": 14,
+    "cardRadius": 14,
+    "shadow": "glow",
+    "lights": true,
+    "dotShape": "round"
+  },
+  "motion": {
+    "easing": "quint",
+    "typingCps": 32,
+    "enter": 26,
+    "caretHz": 2
+  },
+  "defaults": {
+    "eyebrow": "MICROSOFT IGNITE 2026 · LAB663",
+    "footer": "IGNITE 2026 · LAB663",
+    "notice": "From our saved lab run. Results vary."
+  },
+  "css": "#stage::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; z-index: 5; background: linear-gradient(90deg, #5AFF3C 0 16%, #53F3FF 16% 30%, #2E0EB9 30% 44%, #FCD115 44% 58%, #F8864F 58% 70%, #F467C8 70% 86%, #F25565 86% 100%); }\n.eyebrow { color: #53F3FF; }\n.headline span.hl { background: linear-gradient(90deg, #5AFF3C, #53F3FF); -webkit-background-clip: text; background-clip: text; color: transparent; }\n.tab.on::after { background: linear-gradient(90deg, #5AFF3C, #53F3FF); }"
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "../../../../schemas/post.schema.json",
+  "id": "02-readme-to-board",
+  "title": "From README to weather board",
+  "source": "README.md + site/index.html",
+  "duration": 13,
+  "headline": ["A board for", "the week."],
+  "body": "The README describes it; a pre-render hook screenshots the page. <i>No model involved.</i>",
+  "steps": ["Read the plan", "See the board"],
+  "vsteps": ["Plan", "Board"],
+  "stepAt": [0.9, 6.6],
+  "tabs": ["README.md", "site/index.html"],
+  "beats": [
+    { "at": 0.9, "tab": 0, "lang": "markdown", "from": "md:README.md#How it works", "type": [1.2, 5.6] },
+    { "at": 6.4, "tab": 1, "lang": "text", "from": "file:site/index.html#L18-L20", "type": [6.6, 8.2] }
+  ],
+  "terminal": [
+    { "at": 8.4, "cmd": "hook <b>screenshot the weather board</b>" },
+    { "at": 8.8, "out": ".work/shots/site.png · 1200×560 @1.5x" }
+  ],
+  "results": [
+    { "at": 8.9, "kind": "image", "src": "asset:social/.work/shots/site.png", "w": 900, "vw": 900, "label": "site/index.html", "meta": "screenshot from a hook" }
+  ]
+}

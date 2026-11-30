@@ -1,0 +1,34 @@
+{
+  "$schema": "./theme.schema.json",
+  "name": "neutral",
+  "label": "Neutral",
+  "inspiredBy": "A plain, brand-free treatment for any repo",
+  "sources": [
+    { "what": "Inter, Source Serif 4 and JetBrains Mono, all SIL Open Font License 1.1", "where": "https://github.com/google/fonts/tree/main/ofl" }
+  ],
+  "colors": {
+    "canvas": "#F7F7F5", "surface": "#EEEEEB", "paper": "#FFFFFF", "text": "#1F2328", "muted": "#59636E", "border": "#D1D9E0",
+    "accent": "#2F6FEB", "onAccent": "#FFFFFF", "highlight": "#F5D76E", "dot": "#E5484D", "grid": "rgba(209, 217, 224, 0.35)",
+    "codeKeyword": "#2F6FEB", "codeString": "#1A7F37", "codeComment": "#6E7781", "codeNumber": "#8250DF", "codeFunction": "#953800",
+    "terminalBg": "#1F2328", "terminalFg": "#D1D9E0", "terminalCmd": "#FFFFFF", "terminalOut": "#F5D76E", "shadow": "#1F2328"
+  },
+  "fonts": {
+    "display": {
+      "family": "Inter", "fallbacks": ["Helvetica Neue", "Arial", "sans-serif"],
+      "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz,wght%5D.ttf", "file": "Inter.ttf", "weight": "100 900" }],
+      "license": { "name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt", "file": "OFL-Inter.txt" }] }
+    },
+    "body": {
+      "family": "Inter", "fallbacks": ["Helvetica Neue", "Arial", "sans-serif"]
+    },
+    "mono": {
+      "family": "JetBrains Mono", "fallbacks": ["Menlo", "Consolas", "monospace"],
+      "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf", "file": "JetBrainsMono.ttf", "weight": "100 800" }],
+      "license": { "name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org", "files": [{ "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt", "file": "OFL-JetBrainsMono.txt" }] }
+    }
+  },
+  "type": { "headlineSize": 72, "headlineWeight": 650, "headlineTracking": "-0.025em", "bodySize": 27 },
+  "layout": { "grid": { "on": true, "size": 48 }, "frame": { "on": true, "inset": 28 }, "radius": 16, "cardRadius": 14, "shadow": "soft", "lights": true },
+  "motion": { "easing": "cubic", "typingCps": 28, "enter": 22, "caretHz": 1.6 },
+  "defaults": { "notice": "From a saved run. Results vary." }
+}
