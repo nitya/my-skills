@@ -1,9 +1,9 @@
 {
-  "$schema": "../../../schemas/config.schema.json",
+  "$schema": "../../../../skills/social-video-posts/schemas/config.schema.json",
   "title": "Weather demo · social posts",
   "language": "en-US",
   "repo": "..",
-  "link": "https://github.com/nitya/my-skills/tree/main/skills/social-video-posts/examples/demo",
+  "link": "https://github.com/nitya/my-skills/tree/main/examples/social-video-posts/weather-demo",
   "theme": "neutral",
   "eyebrow": "DEMO · WEATHER NOTEBOOK",
   "footer": "SOCIAL-VIDEO-POSTS · DEMO",

@@ -1,0 +1,4 @@
+# Ignore cloned target repos; keep this folder and its README.
+*
+!.gitignore
+!README.md

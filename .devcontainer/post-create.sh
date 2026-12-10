@@ -10,3 +10,7 @@ if [ -f "$ENGINE/package.json" ]; then
   (cd "$ENGINE" && npm install --no-audit --no-fund --loglevel=error && npx playwright install --with-deps chromium)
   node "$ENGINE/cli.mjs" setup || echo "social-video-posts setup reported a problem; run: node $ENGINE/cli.mjs doctor"
 fi
+
+# Register the skills with Copilot (CLI and VS Code read ~/.copilot/skills)
+mkdir -p "$HOME/.copilot/skills"
+for skill in skills/*/; do ln -sfn "$PWD/${skill%/}" "$HOME/.copilot/skills/$(basename "$skill")"; done

@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../../schemas/post.schema.json",
+  "$schema": "../../../../../skills/social-video-posts/schemas/post.schema.json",
   "id": "02-readme-to-board",
   "title": "From README to weather board",
   "source": "README.md + site/index.html",

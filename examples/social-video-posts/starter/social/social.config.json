@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../skills/social-video-posts/schemas/config.schema.json",
+  "title": "Weekly temperature: starter video",
+  "repo": "..",
+  "theme": "neutral",
+  "eyebrow": "SAVED NOTEBOOK OUTPUT",
+  "footer": "SOCIAL VIDEO STARTER",
+  "notice": "Illustrative data from the saved notebook.",
+  "render": { "layout": "h" }
+}

@@ -1,98 +1,251 @@
 # social-video-posts
 
-An agent skill that turns a repo's notebooks into short, themed MP4 posts for LinkedIn, X and
-Bluesky. Each post types a real code cell, prints the output the notebook saved, and reveals the
-saved result: an image, a voice clip with a live waveform and captions, a transcript, timing bars.
-Landscape (1920×1080) and vertical (1080×1920), H.264, with captions, alt text and a review page.
+An agent skill that turns content already saved in a repo (notebook cells, files, images, audio) into
+short, themed MP4 posts for LinkedIn, X and Bluesky. Each post types real code, prints the saved
+output, then reveals the saved result. It renders landscape (1920×1080) and vertical (1080×1920)
+H.264 videos, contact sheets, and a review page with captions and alt text.
 
-It **never calls a model or API**. Everything on screen comes from outputs and files already in the repo.
+It **never calls a model or API**. Everything on screen comes from files already in the repo.
+
+| Document | Audience | Covers |
+| --- | --- | --- |
+| [SKILL.md](SKILL.md) | The agent (Copilot) | What the skill does, ground rules, workflow |
+| README.md (this file) | Maintainers and power users | Components, architecture, dependencies, reference, known challenges |
+| [TUTORIAL.md](TUTORIAL.md) | First-time users | A step-by-step walkthrough in a Codespace, using the weather example |
+
+## Components
 
 ```text
 skills/social-video-posts/
-├── SKILL.md              agent instructions: workflow, post anatomy, themes, hooks, captions
-├── engine/               runs in place; the target repo only gets social/
-│   ├── cli.mjs           doctor · setup · init · scan · themes · extract · check · still · render · index · all
-│   ├── hooks-api.mjs     screenshot() and serve() for pre-render hooks
-│   ├── lib/              project, render, index, theme, media (ffmpeg), validate (Ajv)
-│   ├── template/         index.html, post.js (time-driven frame renderer), style.css (CSS variables only)
-│   └── package.json      playwright, ajv (installed here, not in the target repo)
-├── sources/index.mjs     reference adapters: nb:, file:, md:, asset: + the verbatim check
-├── themes/               theme.schema.json, neutral, microsoft-ai, microsoft-foundry, microsoft-ignite
-├── schemas/              post.schema.json, config.schema.json
-└── examples/demo/        a tiny notebook with saved outputs + 2 posts + a hook, renders end to end
+├── SKILL.md, README.md, TUTORIAL.md
+├── engine/                   runs in place; the target repo only gets a social/ folder
+│   ├── cli.mjs               the command-line tool (doctor, setup, init, scan, still, render, …)
+│   ├── hooks-api.mjs         screenshot() and serve() helpers for pre-render hooks
+│   ├── lib/
+│   │   ├── project.mjs       loads social/, validates posts, resolves references into concrete content
+│   │   ├── render.mjs        drives Chromium frame by frame and pipes JPEGs into ffmpeg
+│   │   ├── index.mjs         probes each MP4 and writes output/index.html and SUMMARY.md
+│   │   ├── theme.mjs         theme JSON → CSS variables and @font-face; font download and cache
+│   │   ├── media.mjs         ffmpeg/ffprobe helpers, audio peaks, pause detection for caption cues
+│   │   ├── validate.mjs      JSON Schema validation (Ajv)
+│   │   └── paths.mjs         folder constants
+│   ├── template/             index.html, post.js (deterministic frame renderer), style.css
+│   └── package.json          playwright, ajv (installed into engine/node_modules)
+├── sources/index.mjs         reference parsing (nb:, file:, md:, asset:) and the verbatim check
+├── schemas/                  post.schema.json, config.schema.json
+└── themes/                   theme.schema.json, four built-in themes, assets/ (reference SVGs)
 ```
 
-## Install
+Runnable examples live outside the skill, in the `my-skills` repo:
+[`examples/social-video-posts/`](../../examples/social-video-posts/) (`starter` and `weather-demo`).
+They're not copied when you install the skill folder elsewhere.
 
-You need **Node.js 20+** and **ffmpeg** (with ffprobe) on your PATH.
+## Architecture
 
-```bash
-# For you, in every repo (Copilot CLI and other agents that read ~/.copilot/skills)
-git clone https://github.com/nitya/my-skills ~/src/my-skills
-ln -s ~/src/my-skills/skills/social-video-posts ~/.copilot/skills/social-video-posts
-
-# Or for one repo: copy the folder into that repo
-cp -R ~/src/my-skills/skills/social-video-posts <repo>/.github/skills/
-
-# Then, once: engine packages (into the skill folder), Chromium, OFL fonts (into ~/.cache/social-video-posts)
-node ~/.copilot/skills/social-video-posts/engine/cli.mjs setup
+```text
+social/posts/*.json ──► project.mjs + sources/ ──► resolved post: code, printed lines, media files, audio peaks
+                         (references, verbatim check)            │
+themes/*.json + social/theme.json ──► theme.mjs ──► CSS variables + fonts
+                                                                 ▼
+          template/ ── setup(post) once, then renderAt(t) for every frame ◄── Playwright (Chromium)
+                                                                 │ one JPEG per frame
+                                                                 ▼
+                                    ffmpeg: H.264 yuv420p (+ AAC if the post has audio) ──► output/<id>.mp4
+                                                                 ▼
+                                    contact sheet ──► ffprobe checks ──► output/index.html, SUMMARY.md
 ```
 
-If you copy it into a repo's `.github/skills/`, add `.github/skills/social-video-posts/engine/node_modules/`
-to that repo's `.gitignore`. Set `SOCIAL_VIDEO_CACHE` to move the font cache.
+1. **Load and validate.** `social.config.json` and each post are validated against the JSON Schemas.
+   A post's `id` must match its file name.
+2. **Resolve references.** Each `from`/`src`/`clip` reference becomes concrete text or a file. Notebook
+   media is decoded into `.work/media/`; audio is analyzed once and cached by content hash.
+3. **Check honesty.** Shown code must be a verbatim fragment of its source (whitespace aside). Printed
+   lines and stats are copied from saved output by `match`, never typed in.
+4. **Render.** `renderAt(t)` sets every style for second `t`, with no CSS transitions or timers, so each
+   frame is deterministic. The engine also measures layout (overlaps, clipped text, overflowing code).
+5. **Encode and review.** ffmpeg encodes and muxes audio; `index` probes every MP4 and checks size,
+   codec, fps, duration, audio presence and caption lengths.
 
-Try the demo:
+## Where it runs and what it needs
 
-```bash
-node ~/.copilot/skills/social-video-posts/engine/cli.mjs all --project ~/.copilot/skills/social-video-posts/examples/demo/social
-open ~/.copilot/skills/social-video-posts/examples/demo/social/output/index.html
+**Recommended:** open the `my-skills` repo in a **GitHub Codespace**. The dev container installs every
+dependency, and target repos are cloned into `workspace/` (ignored by Git). See [TUTORIAL.md](TUTORIAL.md).
+A 4-core machine renders a 15-second post in roughly 20 to 40 seconds per layout.
+
+| Dependency | Used for | Installed by | Location |
+| --- | --- | --- | --- |
+| Node.js 20+ | Runs the engine | Dev container, or you | System |
+| ffmpeg and ffprobe | Encoding, audio analysis, checks | Dev container (`post-create.sh`), or you | System `PATH` (override with `FFMPEG`, `FFPROBE`) |
+| Playwright, Ajv | Frame capture, schema validation | `cli.mjs setup` | `engine/node_modules/` |
+| Chromium | The browser that renders frames | `cli.mjs setup` | Playwright's browser cache |
+| OFL fonts | Theme typefaces | `cli.mjs setup` (needs network) | `~/.cache/social-video-posts` (override with `SOCIAL_VIDEO_CACHE`) |
+
+Python isn't needed; notebooks are read as JSON and never executed.
+
+**For developers:** install the skill on your own machine instead. Clone `my-skills`, then either symlink
+`skills/social-video-posts` into `~/.copilot/skills/` (all repos) or copy it into a repo's
+`.github/skills/` (one repo; add `.github/skills/social-video-posts/engine/node_modules/` to that
+repo's `.gitignore`). Install Node and ffmpeg, then run `node <skill>/engine/cli.mjs setup`.
+A symlink stays current with `git pull`; a copy doesn't.
+
+## Configuration reference
+
+### Project folder
+
+```text
+<repo>/social/
+├── social.config.json   project settings (below)
+├── theme.json           optional theme overrides
+├── posts/<id>.json      one post each
+├── captions/<id>.md     social copy and alt text for each post
+├── hooks/               optional pre-render scripts
+├── .gitignore           output/ and .work/
+├── .work/               generated: decoded media, audio analysis, scan.json, hook outputs, report.json
+└── output/              generated: MP4s, contact/, stills/, index.html, SUMMARY.md
 ```
 
-## Use it
+### `social.config.json`
 
-### 1. "Make social posts from this repo's notebooks"
+| Key | Meaning | Default |
+| --- | --- | --- |
+| `title` | Title of the review page | `<repo> · social posts` |
+| `language` | BCP 47 tag for generated copy | `en-US` |
+| `repo` | Repo root, relative to `social/` | `..` |
+| `link` | Repo URL for captions | From `git remote` |
+| `theme` | Built-in theme name, or a path to a theme JSON file | `neutral` |
+| `eyebrow`, `footer`, `notice` | Default text for posts that don't set their own | From the theme |
+| `render.layout` | `h` (landscape), `v` (vertical) or `both` | `both` |
+| `render.fps`, `render.jobs`, `render.crf` | Frame rate, parallel renders, quality (lower is better) | `30`, `3`, `18` |
+| `scan.exclude` | Repo-relative folders that `scan` skips | none |
+| `hooks` | Pre-render commands: `{ "name", "run", "when": "pre-render", "outputs": [...] }` | none |
 
-> Use the social-video-posts skill to propose three short videos from the notebooks in this repo. Use the neutral theme.
+### Commands
 
-The agent runs:
+Run as `node <skill>/engine/cli.mjs <command> [options]`.
 
-```bash
-CLI="node ~/.copilot/skills/social-video-posts/engine/cli.mjs"
-$CLI doctor
-$CLI init --project social --theme neutral
-$CLI scan --project social          # notebook cells with saved outputs, as nb: references
-# … proposes a post list, waits for your OK, writes social/posts/*.json …
-$CLI check --project social         # schema, references, verbatim and layout checks
-$CLI still --project social --at 3,9,15
-$CLI render --project social        # MP4s + contact sheets + output/index.html
+| Command | What it does |
+| --- | --- |
+| `doctor` | Checks Node, ffmpeg/ffprobe, Playwright, Chromium, Ajv and theme fonts (and `--project` if given) |
+| `setup` | Installs engine packages and Chromium, downloads fonts (`--theme <name>` for one theme only) |
+| `init` | Scaffolds `social/` (never overwrites). Options: `--theme`, `--title`, `--link`, `--footer`, `--language` |
+| `scan` | Lists notebook cells with saved output as `nb:` references, plus media files |
+| `themes` | Lists built-in themes |
+| `extract` | Resolves every reference and decodes notebook media into `.work/` |
+| `check` | Schema, reference, verbatim and layout checks; no images or video |
+| `still --at 4,10` | Checks, then writes PNG stills to `output/stills/<id>-<t>s.png` |
+| `render` | Runs hooks, renders MP4s for the selected layouts, writes contact sheets, then runs `index` |
+| `index` | Probes MP4s, checks captions, writes `output/index.html` and `SUMMARY.md` |
+| `all` | `extract`, then `render` (fails if a post needs a hook's output that doesn't exist yet) |
+
+| Option | Meaning |
+| --- | --- |
+| `--project <dir>` | The `social/` folder (default `./social`) |
+| `--post <id,...>` | Only posts whose file name contains one of these |
+| `--theme <name\|path>` | Use this theme for one run; `social/theme.json` overrides still apply on top |
+| `--layout h\|v\|both` | Which videos to make (default from `render.layout`) |
+| `--jobs <n>`, `--fps <n>` | Parallel renders, frame rate |
+| `--no-hooks` | Skip pre-render hooks |
+
+Environment variables: `SOCIAL_VIDEO_CACHE` (font cache), `FFMPEG`, `FFPROBE`, `DEBUG` (stack traces).
+
+## Post reference
+
+Schema: [`schemas/post.schema.json`](schemas/post.schema.json). Required: `id`, `title`, `source`,
+`duration` (3 to 90 s), `headline` (1 to 3 lines) and `beats` (at least one). Everything else is optional.
+Times are seconds from the start of the video.
+
+A 16:9 frame has a left column (eyebrow and dot, headline, body, numbered steps, footer, italic notice)
+and, on the right, an editor with tabs that types code, a terminal strip that prints saved output, and
+result cards that rise in. The vertical layout stacks the same elements; it isn't a crop.
+
+```jsonc
+{
+  "id": "02-poster", "title": "Prompt to poster", "source": "01-build.ipynb", "section": "1.5",
+  "duration": 22, "layouts": ["h", "v"],
+  "eyebrow": "MODEL · FEATURE", "headline": ["A launch poster", "from one prompt."], "headlineAccent": 1,
+  "body": "One prompt. <b>Model-X</b> draws it.", "notice": "From our saved run. Every run is different.",
+  "steps": ["Describe", "Generate", "Check"], "vsteps": ["Describe", "Make", "Check"], "stepAt": [0.9, 8.4, 11],
+  "tabs": ["01-build.ipynb"],
+  "beats": [
+    // `from` without `code`: type the whole cell or line range. `from` with `code`: check it verbatim; … marks cuts.
+    { "at": 1.0, "tab": 0, "lang": "python", "from": "nb:01-build.ipynb#cell-14", "code": "poster = generate(POSTER, …)", "type": [1.4, 8.0] }
+  ],
+  "terminal": [
+    { "at": 8.4, "cmd": "run <b>01-build.ipynb</b> · section 1.5" },
+    { "at": 9.3, "from": "nb:01-build.ipynb#cell-14/text", "match": "launch-poster", "cut": ["(saved earlier)"] }
+  ],
+  "results": [
+    { "at": 9.8, "kind": "image", "src": "nb:01-build.ipynb#cell-14/image-0", "h": 650, "vh": 760,
+      "label": "poster.webp", "meta": "1024 × 1536", "chip": "Model-X", "chipAccent": true }
+  ],
+  "audio": { "clip": "nb:02-voice.ipynb#cell-9/audio-0", "at": 7.8 }
+}
 ```
 
-### 2. "One post, vertical only, in our brand-inspired theme"
+**Text precedence:** theme `defaults` < `social.config.json` (`eyebrow`, `footer`, `notice`) < the post.
+Set `"notice": null` in a post to hide the notice.
 
-> Make a vertical teaser from cell 14 of `labs/02-voice.ipynb`, with the saved audio. Derive a theme from our README banner.
+### References
 
-```bash
-$CLI scan --project social | grep 02-voice
-$CLI render --project social --post 04-voice --layout v --theme ./theme.json
-```
+Paths are relative to the repo root. Cell numbers are zero-based over all cells, as `scan` prints them.
 
-### 3. "Re-render after I edited a caption or a post"
+| Reference | Resolves to |
+| --- | --- |
+| `nb:path.ipynb#cell-N` | The cell's source |
+| `…#cell-N/L3-L9` | Lines 3 to 9 of the source (1-based, inclusive) |
+| `…#cell-N/text` | What the cell printed |
+| `…#cell-N/image-0`, `/audio-0`, `/video-0` | The cell's first image, audio clip or video (including `data:` URIs in HTML output) |
+| `…#cell-N/output-2` | Output 2: its first media item, or its text |
+| `file:path#L10-L40` | A text file, or a line range |
+| `md:path#Heading` | One Markdown section, up to the next heading of the same or higher level |
+| `asset:path` | A binary file used as is |
 
-> I changed post 02's headline. Re-render it and show me the index.
+### Result kinds
 
-```bash
-$CLI render --project social --post 02
-$CLI index --project social
-```
+Every kind takes `at`, `until`, `pos`/`vpos` (`left`, `right`, `top`, `bottom` in px), `label`, `meta`,
+`dim` (dim the code while shown; default `true`) and `v`-prefixed overrides for the vertical layout
+(`vh`, `vw`, `vcell`, …).
 
-## Themes and overrides
+| Kind | Shows | Key fields |
+| --- | --- | --- |
+| `image` | One image | `src`, `h` or `w`, `crop`, `chip` |
+| `sequence` | Frames that cross-fade | `frames[]` with `src` and `at` |
+| `grid` | Thumbnails, one outlined | `items[]`, `cols`, `pick`, `pickAt` |
+| `compare` | Items side by side, sliding in | `items[]` with `at` |
+| `wave` | Waveform that fills with the audio, with caption cues | `clip`, `cueTexts`, `cueStarts` or pause-snapped, `cueFrom` |
+| `transcript` | Printed `[t s] speaker n: text` lines | `from`, `pattern`, `max` |
+| `stats` | Bars that fill in turn (about 2 s for three rows) | `rows[]` with `label` and `value`, or `from` + `match` + `pattern` |
+| `tiles` | Mixed image, wave and text squares | `items[]` |
+| `lines` | Printed output as a card | `from` or `text`, `match`, `max`, `title` |
+| `quote` | A quotation | `text` |
 
-Standard themes: `neutral`, `microsoft-ai`, `microsoft-foundry` and
-`microsoft-ignite`. Each is an *inspired* treatment, not an official brand spec, and lists its
-sources in the JSON. Old names `mai`, `foundry`, `ignite` still work.
+**Timing tips:** type for 3 to 7 s per beat (omit the end of `type` to use the theme's typing speed).
+Reveal a result 0.3 to 0.6 s after its terminal line. Hold the final card for at least 4 s. Keep code
+under about 70 columns. The terminal shows two lines at a time.
 
-Pick one in `social/social.config.json` (`"theme": "microsoft-ignite"`), then override any tokens in
-`social/theme.json`. Only the keys you give change; the rest come from the standard theme:
+## Themes
+
+A theme is a JSON file of design tokens ([`themes/theme.schema.json`](themes/theme.schema.json)):
+`colors` by role, `fonts` (display, body, mono, with OFL download URLs and licenses), `type`, `layout`
+(grid, frame, background, radii, shadow, editor lights, dot shape), `motion` (easing, typing speed,
+entrance distance, caret blink), `defaults` (eyebrow, footer, notice) and optional raw `css`.
+
+| Built-in | Treatment |
+| --- | --- |
+| `neutral` | Brand-free default |
+| `microsoft-ai` | Microsoft AI-inspired: parchment, walnut, deep teal; Source Serif 4 and Red Hat Mono |
+| `microsoft-foundry` | Microsoft Foundry-inspired: indigo from the supplied Foundry icon gradients; Open Sans and Cascadia Code |
+| `microsoft-ignite` | Microsoft Ignite 2026-inspired: navy, neon stripes sampled from the LAB663 banner |
+
+The old names `mai`, `foundry` and `ignite` still work, with a deprecation warning.
+`themes/assets/microsoft-foundry/` holds reference SVGs the Foundry colors were taken from; the renderer
+never draws a logo.
+
+**How a project's theme is chosen:**
+
+1. Base theme: `--theme` on the command line, else `extends` in `social/theme.json`, else `theme` in
+   `social.config.json`, else `neutral`.
+2. The rest of `social/theme.json` (any partial tokens) is deep-merged on top, even with `--theme`.
 
 ```json
 { "extends": "microsoft-ignite",
@@ -100,79 +253,102 @@ Pick one in `social/social.config.json` (`"theme": "microsoft-ignite"`), then ov
   "defaults": { "footer": "MY TEAM · IGNITE 2026" } }
 ```
 
-Text defaults resolve as: theme `defaults` < `social.config.json` (`eyebrow`, `footer`, `notice`) < the post itself.
+**Deriving a theme from a repo:** look at its README banner, badges, SVGs (read their hex codes), CSS,
+slides and screenshots, or a public product page. Map colors to roles and check contrast. Choose OFL fonts
+that approximate the look and say they're stand-ins. Record each cue in `sources` and what's approximate in
+`notes`, set `inspiredBy`, then render a still and compare.
 
-The demo uses this: `examples/demo/social/theme.json` extends `neutral` with a teal accent.
+## Hooks
 
-## Theme assets
+A hook is a shell command declared in `social.config.json` → `hooks`. `render` runs it in `social/`
+before rendering, with `SOCIAL_DIR`, `REPO_ROOT`, `WORK_DIR` and `SOCIAL_ENGINE` set, and fails if a
+listed `outputs` file is missing afterwards. Write outputs under `.work/`. Node hooks can import
+`screenshot({ file | url, out })` and `serve(dir)` from `${process.env.SOCIAL_ENGINE}/hooks-api.mjs`.
+Hooks must not call models or paid APIs. See the
+[weather demo hook](../../examples/social-video-posts/weather-demo/social/hooks/shot-site.mjs).
 
-`themes/assets/microsoft-foundry/` holds reference artwork supplied for the Foundry theme, SVG only:
-`foundry-color.svg` (full color, converted from the Illustrator source), `foundry-icon.svg` (18 px
-color icon), `foundry-fill.svg` and `foundry-stroke.svg` (white, for dark backgrounds). Themes take
-colors from them; the renderer never draws a logo.
+## Captions
 
-## Language
+`captions/<id>.md` (or the post's `caption` path). `index` checks LinkedIn length (aim for 60 to 100
+words), the X/Bluesky limit (280 characters, links counted in full) and that alt text exists.
 
-Generated copy defaults to American English (`en-US`). Override per repo in `social/social.config.json`:
-`"language": "en-GB"`. Code and quoted source text are never respelled.
+```markdown
+# <title>
 
-## Commands
+Video: `output/<id>.mp4` (1920×1080) and `output/<id>-vertical.mp4` (1080×1920)
+Link: <repo or notebook URL>
 
-| Command | What it does |
+## LinkedIn
+<60-100 words: a hook question, what the clip shows, the honesty note (saved run, preview, results vary), the link>
+
+## X / Bluesky
+<under 280 characters including the link>
+
+## Alt text
+<what's on screen, in order: headline, code typed, printed line, result; and "No audio" or what's heard>
+
+## Hashtags
+<3-5 tags>
+```
+
+## Output
+
+| File | Contents |
 | --- | --- |
-| `doctor` | Checks Node, ffmpeg/ffprobe, Playwright + Chromium, Ajv, each theme's fonts (and `--project`) |
-| `setup` | `npm install` in `engine/`, Playwright Chromium, OFL fonts for every theme |
-| `init --project <repo>/social [--theme microsoft-ai]` | Scaffolds `social/` (never overwrites) |
-| `scan` | Every notebook cell with saved outputs, as `nb:` references; media files in the repo |
-| `themes` | Lists built-in themes |
-| `extract` | Resolves every reference in `posts/`, decodes notebook media into `.work/`, reports problems |
-| `check` | Schema + references + verbatim + layout checks, no video |
-| `still --at 4,10` | PNG stills into `output/stills/` |
-| `render` | Pre-render hooks, MP4s (both layouts), contact sheets, then `index` |
-| `index` | `ffprobe` checks + caption length checks → `output/index.html`, `output/SUMMARY.md` |
-| `all` | `extract` then `render` |
+| `output/<id>.mp4` | 1920×1080, H.264 `yuv420p`, AAC audio if the post has `audio` |
+| `output/<id>-vertical.mp4` | 1080×1920, same format |
+| `output/contact/<id>[-vertical].png` | A grid of frames across the whole video, for quick review |
+| `output/stills/<id>[-vertical]-<t>s.png` | Full-size frames from `still` |
+| `output/index.html`, `output/SUMMARY.md` | Review page: videos, format checks, warnings, captions |
 
-Options: `--project`, `--post <id,...>`, `--theme <name|path>`, `--layout h|v|both` (`--vertical` = both),
-`--jobs`, `--fps`, `--no-hooks`.
+## Design decisions
 
-## The target repo
+- **No generation.** Videos only show what the repo already saved, so they're cheap, repeatable and
+  honest. Copilot's only cost is choosing material and writing JSON and captions.
+- **The engine stays outside the target repo.** Targets only get a small `social/` folder of JSON and
+  Markdown; dependencies are installed once, in the skill folder and user cache.
+- **Deterministic frames.** Rendering is a pure function of time, so videos are reproducible and frames
+  can be rendered in any order or in parallel.
+- **Inspired themes.** Themes approximate a look from cited public cues; they aren't official brand specs.
 
-```text
-<repo>/social/
-├── social.config.json   title, link, theme, default eyebrow/footer/notice, render settings, hooks
-├── theme.json           optional token overrides (`"extends": "microsoft-ignite"` + partial tokens)
-├── posts/<id>.json      one post each
-├── captions/<id>.md     LinkedIn, X/Bluesky, alt text, hashtags
-├── hooks/               optional pre-render scripts
-├── .gitignore           output/ and .work/
-├── .work/               decoded media, audio analysis, layout report (ignored)
-└── output/              MP4s, contact/, stills/, index.html, SUMMARY.md (ignored)
-```
+## Known challenges
 
-## How it works
-
-```text
-posts/*.json ─► sources (nb:/file:/md:/asset:) ─► resolved post: code, printed lines, file URLs, audio peaks
-themes/*.json ─► CSS variables + @font-face ─┐
-template/ (setup(post), renderAt(t)) ◄───────┘─► Playwright, one JPEG per frame ─► ffmpeg H.264 + AAC
-                                                 ─► contact sheets ─► ffprobe checks ─► index.html
-```
-
-`renderAt(t)` sets every style for second `t` with no CSS transitions or timers, so frames are
-deterministic. Audio is analyzed with ffmpeg (peaks, and `silencedetect` for pauses that caption cues
-snap to). Nothing is transcribed or generated.
+- **Hooks run only during `render`.** `check`, `still`, `extract` and `all` resolve references before
+  any hook runs, so a post that shows a hook's output fails until `render` has run once.
+- **Rendering is CPU-bound.** Each frame is a browser screenshot. Preview with `still`, render one post
+  and one layout while iterating, and use `--jobs 1` on small machines.
+- **Timing is hand-authored.** Every beat, line and card has explicit times, which makes new posts slow to
+  write from scratch. Reusable post patterns are planned.
+- **The layout assumes a code editor.** Content without code (episode recordings, slides, talks) doesn't
+  fit yet, and notebook video can be extracted but not shown (there's no `video` result kind).
+- **Private target repos in Codespaces.** The Codespace token can only read `my-skills`; cloning another
+  private repo needs `gh auth login` (see the tutorial).
+- **No automated tests.** Run the two examples after engine changes:
+  `npm --prefix skills/social-video-posts/engine run demo` and the starter in TUTORIAL.md.
+- **Caption limits are approximate.** X counts links as 23 characters; the check counts them in full.
 
 ## Lessons carried over
 
 From the pipeline this was generalized from (an MAI workshop's `social/` folder):
 
 - Quote the **notebook's printed output**, not side logs; saved runs differ.
-- If a shown value must differ from the notebook (e.g. a constant changed to match the saved image),
-  list the line in `edited` and say why in the caption.
+- If a shown value must differ from the notebook, list the line in `edited` and say why in the caption.
 - Strip emoji from terminal lines; keep the palette calm.
 - Use the notebook's embedded audio bytes, not similar files elsewhere in the repo.
-- Caption cues come from pauses (`silencedetect`) or hand-set starts. No speech recognition.
+- Caption cues come from pauses (`silencedetect`) or hand-set starts. There's no speech recognition.
 - Anything that needs building (a site to screenshot) belongs in a **hook** that writes to `.work/`.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `doctor` says Playwright, Ajv or Chromium is missing | `node <skill>/engine/cli.mjs setup` |
+| Fonts look like Georgia or Menlo | Run `setup` (without `--theme` for every theme) |
+| `File not found: social/.work/...` | The file comes from a hook; run `render` instead of `all`, `check` or `still` |
+| `not verbatim in …` | The shown code differs from the source. Fix it, mark cuts with `…`, or list the line in `edited` |
+| `no printed line … contains "…"` | Change `match` to text that appears in the cell's saved output |
+| `card … covers the terminal` / `outside the frame` | Adjust `h`/`w` or `pos`/`vpos` (or `vh`, `vpos` for vertical) |
+| Rendering is slow | Use `--post` and `--layout h` while iterating; `--jobs 1` on small machines |
 
 ## License and fonts
 

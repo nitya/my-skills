@@ -1,7 +1,7 @@
 # Three cities, one chart
 
 Video: `output/01-summary-to-chart.mp4` (1920×1080) and `output/01-summary-to-chart-vertical.mp4` (1080×1920)
-Link: https://github.com/nitya/my-skills/tree/main/skills/social-video-posts/examples/demo
+Link: https://github.com/nitya/my-skills/tree/main/examples/social-video-posts/weather-demo
 
 ## LinkedIn
 
@@ -11,13 +11,13 @@ This short clip types two real cells from a tiny demo notebook: one summarizes s
 
 It's the demo for a reusable skill that turns notebooks into short social videos without calling any model.
 
-👉 https://github.com/nitya/my-skills/tree/main/skills/social-video-posts/examples/demo
+👉 https://github.com/nitya/my-skills/tree/main/examples/social-video-posts/weather-demo
 
 #Python #Jupyter #DataViz
 
 ## X / Bluesky
 
-Two notebook cells, one chart: a week of weather in three cities, from saved output. https://github.com/nitya/my-skills/tree/main/skills/social-video-posts/examples/demo
+Two notebook cells, one chart: a week of weather in three cities, from saved output. https://github.com/nitya/my-skills/tree/main/examples/social-video-posts/weather-demo
 
 ## Alt text
 

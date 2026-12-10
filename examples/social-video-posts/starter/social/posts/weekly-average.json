@@ -1,0 +1,16 @@
+{
+  "id": "weekly-average",
+  "title": "A week in one number",
+  "source": "temperatures.ipynb",
+  "duration": 10,
+  "headline": ["A week in", "one number."],
+  "headlineAccent": 1,
+  "body": "Find the mean of seven sample temperatures.",
+  "tabs": ["temperatures.ipynb"],
+  "beats": [
+    { "at": 0.9, "from": "nb:temperatures.ipynb#cell-0", "type": [1.2, 5.2] }
+  ],
+  "terminal": [
+    { "at": 5.6, "from": "nb:temperatures.ipynb#cell-0/text", "match": "Weekly average:" }
+  ]
+}

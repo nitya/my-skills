@@ -7,7 +7,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "setup": "node cli.mjs setup",
-    "demo": "node cli.mjs all --project ../examples/demo/social"
+    "demo": "node cli.mjs render --project ../../../examples/social-video-posts/weather-demo/social"
   },
   "dependencies": {
     "ajv": "^8.17.1",

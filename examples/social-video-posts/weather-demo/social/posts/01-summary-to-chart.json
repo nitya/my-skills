@@ -1,5 +1,5 @@
 {
-  "$schema": "../../../../schemas/post.schema.json",
+  "$schema": "../../../../../skills/social-video-posts/schemas/post.schema.json",
   "id": "01-summary-to-chart",
   "title": "Three cities, one chart",
   "source": "weather.ipynb",
