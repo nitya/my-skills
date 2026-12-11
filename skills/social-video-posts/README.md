@@ -236,6 +236,7 @@ entrance distance, caret blink), `defaults` (eyebrow, footer, notice) and option
 | `microsoft-ai` | Microsoft AI-inspired: parchment, walnut, deep teal; Source Serif 4 and Red Hat Mono |
 | `microsoft-foundry` | Microsoft Foundry-inspired: indigo from the supplied Foundry icon gradients; Open Sans and Cascadia Code |
 | `microsoft-ignite` | Microsoft Ignite 2026-inspired: navy, neon stripes sampled from the LAB663 banner |
+| `model-mondays` | Model Mondays-inspired: navy-to-violet gradient and cream headlines from the deck banner, mint/gold/magenta accents from its art; Open Sans and Cascadia Code |
 
 The old names `mai`, `foundry` and `ignite` still work, with a deprecation warning.
 `themes/assets/microsoft-foundry/` holds reference SVGs the Foundry colors were taken from; the renderer
