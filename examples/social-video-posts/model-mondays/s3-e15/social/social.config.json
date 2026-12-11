@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../../../../skills/social-video-posts/schemas/config.schema.json",
+  "title": "Model Mondays S3 E15: Building Microsoft Foundry Agents Within VS Code",
+  "repo": "..",
+  "theme": "model-mondays",
+  "eyebrow": "MODEL MONDAYS · S3 E15",
+  "footer": "AKA.MS/MODEL-MONDAYS",
+  "notice": "Recorded live on Microsoft Reactor.",
+  "render": { "layout": "both" }
+}

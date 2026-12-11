@@ -1,0 +1,57 @@
+# Model Mondays episode: everything a social kit needs, in one file (format: model-mondays-episode/v1).
+# Paths are relative to this file. Times are M:SS from the start of the recording.
+# (curated) = written or approved by a person; the kit renders it as-is and never calls a model.
+format: model-mondays-episode/v1
+id: s3-e15
+season: { number: 3, title: Microsoft Foundry Spotlights }
+episode: 15
+date: 2026-04-21
+status: completed                 # planned | scheduled | completed | cancelled
+
+title: Building Microsoft Foundry Agents Within VS Code
+short_title: Foundry agents in VS Code                                  # (curated) ≤ 32 chars
+hook: Plan, build, debug and evaluate agents without leaving VS Code.   # (curated) ≤ 90 chars
+
+people:                           # names and roles as introduced in the recording
+  - { id: carlotta-castelluccio, name: Carlotta Castelluccio, role: host, title: Senior AI Advocate, photo: people/carlotta-castelluccio.png }
+  - { id: junjie-li, name: Junjie Li, role: guest, title: Core AI Product Team, topic: Foundry Toolkit for VS Code, photo: people/junjie-li.jpg }
+  - { id: filisha-shah, name: Filisha Shah, role: guest, title: Core AI Product Team, topic: Foundry skills for Copilot, photo: people/filisha-shah.jpg }
+
+links:
+  watch: https://www.youtube.com/watch?v=Qxq-vB44nUk
+  series: https://aka.ms/model-mondays
+  resources:
+    - { title: Install Microsoft Foundry Toolkit, url: https://aka.ms/foundrytk }
+
+assets:
+  transcript: transcript.md       # .md (hub format), .vtt or .srt
+  slides: null                    # e.g. slides/S03-E15.pdf
+  recording: null                 # local .mp4 enables clips
+  allow_download: false           # true lets the kit fetch the recording with yt-dlp
+
+chapters:
+  - { t: "5:19",  title: Foundry Toolkit is GA }
+  - { t: "7:18",  title: Toolkit walkthrough in VS Code }
+  - { t: "12:15", title: Deploy and compare models }
+  - { t: "16:35", title: Debug and evaluate agents }
+  - { t: "27:48", title: Observability skills for Copilot }
+  - { t: "36:30", title: Copilot CLI and tracing }
+
+takeaways:                        # (curated) 3–5 lines, ≤ 40 chars, each tied to a moment
+  - { t: "5:33",  text: Foundry Toolkit for VS Code is GA }
+  - { t: "12:15", text: Deploy and compare models in VS Code }
+  - { t: "16:35", text: Debug, trace and evaluate agents }
+  - { t: "28:05", text: Copilot runs your eval loop }
+
+quotes:                           # (curated) must match the transcript; "…" marks cuts, fillers dropped
+  - speaker: filisha-shah
+    t: "28:05"
+    end: "28:30"
+    text: The skill is your orchestration layer. … We have built a semi-automated agentic loop that allows you and prompts you to do the next step.
+
+clips: []                         # (curated) { t, end, title, speaker } — rendered only with a recording
+
+social:
+  theme: model-mondays
+  hashtags: ["#ModelMondays", "#MicrosoftFoundry", "#VSCode", "#GitHubCopilot"]
+  reviewed_by: null

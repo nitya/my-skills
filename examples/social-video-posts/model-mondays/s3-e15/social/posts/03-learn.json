@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../../../../../skills/social-video-posts/schemas/post.schema.json",
+  "id": "03-learn", "title": "Four things you'll learn", "source": "episode.yaml",
+  "duration": 15,
+  "headline": ["Four things", "you'll learn."], "headlineAccent": 1,
+  "body": "From the Foundry Toolkit going GA to an eval loop inside <b>GitHub Copilot</b>.",
+  "steps": ["Chapters", "Takeaways", "Replay"], "stepAt": [0.9, 6.4, 10.5],
+  "tabs": ["episode.yaml"],
+  "beats": [
+    { "at": 1.0, "tab": 0, "lang": "text", "from": "file:episode.yaml#L32-L38", "type": [1.3, 5.6] }
+  ],
+  "terminal": [
+    { "at": 5.9, "cmd": "6 chapters · <b>51 min</b>" }
+  ],
+  "results": [
+    { "at": 6.4, "kind": "lines", "w": 720, "vw": 920, "size": 26, "title": "What you'll learn", "stagger": 0.35,
+      "text": "1  Foundry Toolkit for VS Code is GA\n2  Deploy and compare models in VS Code\n3  Debug, trace and evaluate agents\n4  Copilot runs your eval loop",
+      "label": "Watch the replay", "meta": "aka.ms/model-mondays" }
+  ]
+}

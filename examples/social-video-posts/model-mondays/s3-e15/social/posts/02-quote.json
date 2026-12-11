@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../../../../../skills/social-video-posts/schemas/post.schema.json",
+  "id": "02-quote", "title": "Quote: the eval loop in Copilot", "source": "transcript.md · 28:05",
+  "duration": 15,
+  "headline": ["\u201cThe skill is your", "orchestration layer.\u201d"], "headlineAccent": 1,
+  "body": "<b>Filisha Shah</b> on Foundry skills for GitHub Copilot: tracing, evals and debugging in one loop.",
+  "steps": ["Listen", "Quote", "Watch"], "stepAt": [0.9, 7.4, 11.0],
+  "tabs": ["transcript.md"],
+  "beats": [
+    { "at": 1.0, "tab": 0, "lang": "markdown", "from": "file:transcript.md#L1159-L1177",
+      "code": "**28:05** — service. So, the skill is your\n**28:07** — your orchestration layer. So, when\n…\n**28:25** — we have built a semi-automated agentic\n**28:28** — loop that allows you and prompts you to\n**28:30** — do the next step. It helps you set up", "type": [1.3, 6.6] }
+  ],
+  "terminal": [
+    { "at": 6.9, "cmd": "quote <b>28:05 → 28:30</b> · checked against the transcript" }
+  ],
+  "results": [
+    { "at": 7.4, "kind": "quote", "w": 640, "vw": 900, "size": 30,
+      "text": "The skill is your orchestration layer. … We have built a semi-automated agentic loop that allows you and prompts you to do the next step.",
+      "label": "Filisha Shah", "meta": "Core AI Product Team · 28:05" }
+  ]
+}
