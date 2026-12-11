@@ -106,7 +106,7 @@ A theme sets the colors, fonts and motion. There are four built-in themes (`node
 | `microsoft-ai` | Warm parchment and deep teal |
 | `microsoft-foundry` | Cool indigo |
 | `microsoft-ignite` | Dark navy with neon accents |
-| `model-mondays` | Navy-to-violet with cream headlines and mint accents |
+| `model-mondays` | Dark teal with teal headlines and the hexagon color-splash logo |
 
 **Try one for a single run** with `--theme`:
 

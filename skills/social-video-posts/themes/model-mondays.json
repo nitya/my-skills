@@ -2,15 +2,15 @@
   "$schema": "./theme.schema.json",
   "name": "model-mondays",
   "label": "Model Mondays (inspired)",
-  "inspiredBy": "The Model Mondays deck banner supplied by the project owner, not an official brand specification",
+  "inspiredBy": "The Model Mondays Season 4 Reactor slide decks supplied by the project owner, not an official brand specification",
   "sources": [
     {
-      "what": "Banner gradient #0A1C47 (top left) → #0C2156 → #17226D (center) → #4616A6 → #5611BC (bottom right); title cream #FEF9E1; art colors mint #6CC9A1, magenta #D11E96 / #C8459A, gold #E1CF8C, coral #D7847F, violet #5B1AB3",
-      "where": "themes/assets/model-mondays/banner.png (deck banner supplied by the project owner), sampled 2026-12-11"
+      "what": "Deck colors: background #0E1B1A, panel #152221, hexagon fill #091F2C, title teal #48C5B0, URL text #D6D2CA, rule #928A8D; hexagon border gradient magenta #B345B6 → teal #48C5B0 → blue #1098CC",
+      "where": "themes/assets/model-mondays/deck-title.png (title slide of microsoft/model-mondays data/assets/slides/S04-E01-MAI.pdf), sampled 2026-12-11"
     },
     {
-      "what": "Teal #48C5B0 on near-black #0E1B1A used for titles in the Season 4 Reactor decks",
-      "where": "microsoft/model-mondays data/assets/slides/S04-E01-MAI.pdf, S04-E05-Anthropic.pdf (title slides)"
+      "what": "Logo: the hexagon (gradient border) with the color splash, cut from the rendered title slide at 216 dpi using the hexagon image's own alpha mask; gold #E1CF8C and coral #D7847F sampled from the splash",
+      "where": "themes/assets/model-mondays/logo.png (from the S04-E01-MAI.pdf title slide)"
     },
     {
       "what": "Open Sans (humanist stand-in for Segoe UI, which the decks use but isn't open-licensed) and Cascadia Code (Microsoft, SIL OFL 1.1)",
@@ -18,34 +18,34 @@
     }
   ],
   "notes": [
-    "Navy-to-violet canvas and cream headlines follow the banner; mint, magenta and gold come from its art and are used as accents. The theme never draws the Microsoft logo or the banner art.",
-    "Distinct from microsoft-ignite (neon green on navy, grid): no grid, softer accents, cream headline."
+    "Dark teal canvas, teal headlines and warm-gray body text follow the S4 Reactor decks; the neon hexagon border gradient becomes the top stripe and highlight. The splash is drawn bottom-right as the logo; the theme never draws the Microsoft or Reactor logos.",
+    "Distinct from microsoft-ignite (neon green on navy, grid) and microsoft-ai (light parchment)."
   ],
   "colors": {
-    "canvas": "#0C1E52",
-    "surface": "#13226A",
-    "paper": "#0A1A45",
+    "canvas": "#0E1B1A",
+    "surface": "#152221",
+    "paper": "#091F2C",
     "text": "#FFFFFF",
-    "muted": "#C9CDEB",
-    "border": "#2D3A8C",
-    "accent": "#6CC9A1",
-    "onAccent": "#0A1C47",
-    "highlight": "#FEF9E1",
-    "dot": "#D11E96",
-    "alt": "#E1CF8C",
-    "grid": "rgba(254, 249, 225, 0.04)",
-    "frame": "rgba(108, 201, 161, 0.28)",
-    "chipBg": "rgba(10, 28, 71, 0.92)",
-    "codeKeyword": "#6CC9A1",
+    "muted": "#D6D2CA",
+    "border": "#2A3B3A",
+    "accent": "#48C5B0",
+    "onAccent": "#0E1B1A",
+    "highlight": "#48C5B0",
+    "dot": "#B345B6",
+    "alt": "#1098CC",
+    "grid": "rgba(72, 197, 176, 0.04)",
+    "frame": "rgba(146, 138, 141, 0.35)",
+    "chipBg": "rgba(9, 31, 44, 0.92)",
+    "codeKeyword": "#48C5B0",
     "codeString": "#E1CF8C",
-    "codeComment": "#8F97CF",
+    "codeComment": "#7F8C8A",
     "codeNumber": "#D7847F",
-    "codeFunction": "#E77BC4",
-    "terminalBg": "#081538",
-    "terminalFg": "#C9CDEB",
-    "terminalCmd": "#FEF9E1",
-    "terminalOut": "#6CC9A1",
-    "shadow": "#050B24"
+    "codeFunction": "#D46BD6",
+    "terminalBg": "#081A26",
+    "terminalFg": "#D6D2CA",
+    "terminalCmd": "#FFFFFF",
+    "terminalOut": "#48C5B0",
+    "shadow": "#000000"
   },
   "fonts": {
     "display": {
@@ -129,7 +129,7 @@
     "grid": {
       "on": false
     },
-    "background": "linear-gradient(155deg, #0A1C47 0%, #0C2156 38%, #17226D 62%, #4616A6 88%, #5611BC 100%)",
+    "background": "radial-gradient(900px 640px at 100% 100%, rgba(16, 152, 204, 0.10), transparent 62%), radial-gradient(800px 560px at 100% 0%, rgba(179, 69, 182, 0.08), transparent 60%)",
     "frame": {
       "on": true,
       "inset": 28
@@ -147,10 +147,21 @@
     "enter": 22,
     "caretHz": 2
   },
+  "logo": {
+    "src": "assets/model-mondays/logo.png",
+    "size": 132,
+    "right": 40,
+    "bottom": 30,
+    "v": {
+      "size": 170,
+      "right": 52,
+      "bottom": 52
+    }
+  },
   "defaults": {
     "eyebrow": "MODEL MONDAYS",
     "footer": "AKA.MS/MODEL-MONDAYS",
     "notice": "From our saved run. Results vary."
   },
-  "css": "#stage::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; z-index: 5; background: linear-gradient(90deg, #6CC9A1 0 22%, #52899D 22% 38%, #E1CF8C 38% 56%, #D7847F 56% 72%, #D11E96 72% 88%, #5B1AB3 88% 100%); }\n.eyebrow { color: #6CC9A1; }\n.headline { color: #FEF9E1; }\n.headline span.hl { background: linear-gradient(90deg, #6CC9A1, #E1CF8C 55%, #D11E96); -webkit-background-clip: text; background-clip: text; color: transparent; }\n.tab.on::after { background: linear-gradient(90deg, #6CC9A1, #D11E96); }"
+  "css": "#stage::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; z-index: 5; background: linear-gradient(90deg, #B345B6, #48C5B0 50%, #1098CC); }\n.eyebrow { color: #D6D2CA; }\n.headline { color: #48C5B0; }\n.headline span.hl { background: linear-gradient(90deg, #48C5B0, #1098CC 50%, #B345B6); -webkit-background-clip: text; background-clip: text; color: transparent; }\n.tab.on::after { background: linear-gradient(90deg, #B345B6, #48C5B0, #1098CC); }"
 }

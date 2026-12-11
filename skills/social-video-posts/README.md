@@ -228,7 +228,7 @@ under about 70 columns. The terminal shows two lines at a time.
 A theme is a JSON file of design tokens ([`themes/theme.schema.json`](themes/theme.schema.json)):
 `colors` by role, `fonts` (display, body, mono, with OFL download URLs and licenses), `type`, `layout`
 (grid, frame, background, radii, shadow, editor lights, dot shape), `motion` (easing, typing speed,
-entrance distance, caret blink), `defaults` (eyebrow, footer, notice) and optional raw `css`.
+entrance distance, caret blink), `defaults` (eyebrow, footer, notice), an optional `logo` and optional raw `css`.
 
 | Built-in | Treatment |
 | --- | --- |
@@ -236,11 +236,16 @@ entrance distance, caret blink), `defaults` (eyebrow, footer, notice) and option
 | `microsoft-ai` | Microsoft AI-inspired: parchment, walnut, deep teal; Source Serif 4 and Red Hat Mono |
 | `microsoft-foundry` | Microsoft Foundry-inspired: indigo from the supplied Foundry icon gradients; Open Sans and Cascadia Code |
 | `microsoft-ignite` | Microsoft Ignite 2026-inspired: navy, neon stripes sampled from the LAB663 banner |
-| `model-mondays` | Model Mondays-inspired: navy-to-violet gradient and cream headlines from the deck banner, mint/gold/magenta accents from its art; Open Sans and Cascadia Code |
+| `model-mondays` | Model Mondays-inspired: dark teal and teal headlines from the Season 4 Reactor decks, magenta-to-blue hexagon-border gradient, the deck's hexagon-framed color splash as a logo; Open Sans and Cascadia Code |
 
 The old names `mai`, `foundry` and `ignite` still work, with a deprecation warning.
-`themes/assets/microsoft-foundry/` holds reference SVGs the Foundry colors were taken from; the renderer
-never draws a logo.
+`themes/assets/<theme>/` holds the reference artwork each theme's colors were sampled from.
+
+**Logo.** A theme can draw one image on every frame with `logo`: `src` (relative to the theme file, or to
+`social/` in a project's `theme.json`), `size` in px, `left`/`right`/`top`/`bottom` in px, `opacity`, and a
+`v` object with vertical-layout overrides. Default: 120 px, 48 px from the bottom-right corner. Only
+`model-mondays` uses one. The layout check doesn't measure the logo, so keep it in a corner the layout
+leaves empty and check a still in both layouts. To hide it in a project: `{ "logo": { "opacity": 0 } }` in `social/theme.json`.
 
 **How a project's theme is chosen:**
 

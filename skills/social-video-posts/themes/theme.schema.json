@@ -85,6 +85,20 @@
         "introScale": { "type": "number", "description": "Multiply entrance durations" }
       }
     },
+    "logo": {
+      "type": "object", "additionalProperties": false, "required": ["src"],
+      "description": "Optional image drawn on every frame, behind content. Place it where the layout is always empty: the layout check doesn't measure it",
+      "properties": {
+        "src": { "type": "string", "description": "PNG, SVG or JPEG path, relative to the theme file" },
+        "size": { "type": "number", "description": "Width in px (height follows the image); default 120" },
+        "left": { "type": "number" }, "right": { "type": "number" }, "top": { "type": "number" }, "bottom": { "type": "number" },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "v": {
+          "type": "object", "additionalProperties": false, "description": "Vertical-layout overrides",
+          "properties": { "size": { "type": "number" }, "left": { "type": "number" }, "right": { "type": "number" }, "top": { "type": "number" }, "bottom": { "type": "number" } }
+        }
+      }
+    },
     "defaults": {
       "type": "object", "additionalProperties": false,
       "properties": { "eyebrow": { "type": "string" }, "footer": { "type": "string" }, "notice": { "type": "string" } }

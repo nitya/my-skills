@@ -33,6 +33,9 @@ function canonical(spec) {
   return ALIASES[spec];
 }
 
+// Logo paths are relative to the file that declares them; make them absolute before merging.
+const withLogoPath = (t, dir) => (t?.logo?.src ? { ...t, logo: { ...t.logo, src: resolve(dir, t.logo.src) } } : t);
+
 async function readTheme(spec, base, seen = []) {
   spec = canonical(spec);
   const file = /[\\/]|\.json$/.test(spec) ? (isAbsolute(spec) ? spec : resolve(base, spec)) : join(THEMES, `${spec}.json`);
@@ -40,6 +43,7 @@ async function readTheme(spec, base, seen = []) {
   if (seen.includes(file)) throw new Error(`Theme "extends" loop: ${[...seen, file].join(' -> ')}`);
   let theme;
   try { theme = JSON.parse(await readFile(file, 'utf8')); } catch (e) { throw new Error(`Theme ${file} is not valid JSON: ${e.message}`); }
+  theme = withLogoPath(theme, dirname(file));
   if (theme.extends) { const parent = await readTheme(theme.extends, dirname(file), [...seen, file]); theme = merge(parent, { ...theme, name: theme.name || parent.name }); }
   return theme;
 }
@@ -56,7 +60,7 @@ export async function loadTheme(project, flag) {
   const spec = flag || over?.extends || project.config.theme || 'neutral';
   let theme = await readTheme(spec, project.social);
   if (over && (!flag || resolve(project.social, flag) !== local)) {
-    const { extends: _, ...tokens } = over;
+    const { extends: _, ...tokens } = withLogoPath(over, project.social);
     theme = merge(theme, tokens);
   }
   delete theme.extends;
@@ -125,6 +129,13 @@ export function themeCss(theme) {
   else if (grid.on !== false) vars.push(`--bg-size: var(--grid-size) var(--grid-size);`);
   else vars.push(`--bg-size: auto;`);
   css.push(`:root {\n  ${vars.join('\n  ')}\n}`);
+  if (theme.logo) {
+    const g = theme.logo; const at = (o) => ['size', 'left', 'right', 'top', 'bottom'].filter((k) => o?.[k] != null)
+      .map((k) => (k === 'size' ? `width: ${o[k]}px; height: ${o[k]}px;` : `${k}: ${o[k]}px;`)).join(' ');
+    if (!existsSync(g.src)) console.warn(`   ⚠️ theme logo not found: ${g.src}`);
+    css.push(`#stage::after { content: ''; position: absolute; z-index: 0; pointer-events: none; width: 120px; height: 120px; right: 48px; bottom: 48px; background: url("${pathToFileURL(g.src).href}") no-repeat center / contain; opacity: ${g.opacity ?? 1}; ${at(g)} }`);
+    if (g.v) css.push(`body.v #stage::after { ${at(g.v)} }`);
+  }
   if (theme.css) css.push(theme.css);
   return css.join('\n');
 }
