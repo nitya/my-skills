@@ -69,6 +69,14 @@
         "grid": { "type": "object", "additionalProperties": false, "properties": { "on": { "type": "boolean" }, "size": { "type": "number" } } },
         "frame": { "type": "object", "additionalProperties": false, "properties": { "on": { "type": "boolean" }, "inset": { "type": "number" } } },
         "background": { "type": "string", "description": "Extra CSS background-image layer(s) under the grid, e.g. a radial-gradient" },
+        "texture": {
+          "type": "object", "additionalProperties": false, "required": ["src"],
+          "description": "Repeating image tile under the background layers. Bake color and transparency into the PNG",
+          "properties": {
+            "src": { "type": "string", "description": "PNG/SVG tile, relative to the theme file" },
+            "size": { "type": "number", "description": "Tile width in px (height follows the image); default the image's own width" }
+          }
+        },
         "radius": { "type": "number" }, "cardRadius": { "type": "number" }, "pillRadius": { "type": "number" },
         "shadow": { "type": "string", "description": "soft | hard | glow | none | any CSS box-shadow" },
         "lights": { "type": "boolean", "description": "Window dots in the editor bar" },

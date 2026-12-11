@@ -227,7 +227,7 @@ under about 70 columns. The terminal shows two lines at a time.
 
 A theme is a JSON file of design tokens ([`themes/theme.schema.json`](themes/theme.schema.json)):
 `colors` by role, `fonts` (display, body, mono, with OFL download URLs and licenses), `type`, `layout`
-(grid, frame, background, radii, shadow, editor lights, dot shape), `motion` (easing, typing speed,
+(grid, frame, background, texture, radii, shadow, editor lights, dot shape), `motion` (easing, typing speed,
 entrance distance, caret blink), `defaults` (eyebrow, footer, notice), an optional `logo` and optional raw `css`.
 
 | Built-in | Treatment |
@@ -236,7 +236,7 @@ entrance distance, caret blink), `defaults` (eyebrow, footer, notice), an option
 | `microsoft-ai` | Microsoft AI-inspired: parchment, walnut, deep teal; Source Serif 4 and Red Hat Mono |
 | `microsoft-foundry` | Microsoft Foundry-inspired: indigo from the supplied Foundry icon gradients; Open Sans and Cascadia Code |
 | `microsoft-ignite` | Microsoft Ignite 2026-inspired: navy, neon stripes sampled from the LAB663 banner |
-| `model-mondays` | Model Mondays-inspired: dark teal and teal headlines from the Season 4 Reactor decks, magenta-to-blue hexagon-border gradient, the deck's hexagon-framed color splash as a logo; Open Sans and Cascadia Code |
+| `model-mondays` | Model Mondays-inspired: dark teal and teal headlines from the Season 4 Reactor decks, magenta-to-blue hexagon-border gradient, the deck's hexagon line texture, and its hexagon-framed color splash as a logo; Open Sans and Cascadia Code |
 
 The old names `mai`, `foundry` and `ignite` still work, with a deprecation warning.
 `themes/assets/<theme>/` holds the reference artwork each theme's colors were sampled from.
@@ -246,6 +246,10 @@ The old names `mai`, `foundry` and `ignite` still work, with a deprecation warni
 `v` object with vertical-layout overrides. Default: 120 px, 48 px from the bottom-right corner. Only
 `model-mondays` uses one. The layout check doesn't measure the logo, so keep it in a corner the layout
 leaves empty and check a still in both layouts. To hide it in a project: `{ "logo": { "opacity": 0 } }` in `social/theme.json`.
+
+**Texture.** `layout.texture` repeats an image tile behind everything: `src` (relative to the theme file)
+and `size` (tile width in px). Bake the color and transparency into the PNG, keep it seamless, and keep
+lines faint (about 15% alpha): render a real MP4 and check a frame, since H.264 can blur fine lines.
 
 **How a project's theme is chosen:**
 

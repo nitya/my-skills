@@ -34,7 +34,13 @@ function canonical(spec) {
 }
 
 // Logo paths are relative to the file that declares them; make them absolute before merging.
-const withLogoPath = (t, dir) => (t?.logo?.src ? { ...t, logo: { ...t.logo, src: resolve(dir, t.logo.src) } } : t);
+const withLogoPath = (t, dir) => {
+  if (t?.logo?.src) t = { ...t, logo: { ...t.logo, src: resolve(dir, t.logo.src) } };
+  if (t?.layout?.texture?.src) t = { ...t, layout: { ...t.layout, texture: { ...t.layout.texture, src: resolve(dir, t.layout.texture.src) } } };
+  return t;
+};
+// Count top-level comma-separated layers in a CSS background value (ignores commas inside parentheses).
+const layers = (v) => { let depth = 0, n = 1; for (const ch of v) { if (ch === '(') depth++; else if (ch === ')') depth--; else if (ch === ',' && !depth) n++; } return n; };
 
 async function readTheme(spec, base, seen = []) {
   spec = canonical(spec);
@@ -111,9 +117,13 @@ export function themeCss(theme) {
     glow: `0 0 0 1px color-mix(in srgb, ${c.accent} 35%, transparent), 0 24px 70px color-mix(in srgb, ${c.accent} 22%, transparent)`,
   };
   const grid = l.grid || {};
-  const bg = [];
-  if (l.background) bg.push(l.background);
-  if (grid.on !== false) bg.push(`linear-gradient(${c.grid} 1px, transparent 1px)`, `linear-gradient(90deg, ${c.grid} 1px, transparent 1px)`);
+  const bg = []; const sizes = [];
+  if (l.background) { bg.push(l.background); sizes.push(...Array(layers(l.background)).fill('auto')); }
+  if (grid.on !== false) { bg.push(`linear-gradient(${c.grid} 1px, transparent 1px)`, `linear-gradient(90deg, ${c.grid} 1px, transparent 1px)`); sizes.push('var(--grid-size) var(--grid-size)', 'var(--grid-size) var(--grid-size)'); }
+  if (l.texture?.src) {
+    if (!existsSync(l.texture.src)) console.warn(`   ⚠️ theme texture not found: ${l.texture.src}`);
+    bg.push(`url("${pathToFileURL(l.texture.src).href}")`); sizes.push(l.texture.size ? `${l.texture.size}px auto` : 'auto');
+  }
   vars.push(
     `--display: ${stack(theme.fonts.display)};`, `--serif: ${stack(theme.fonts.body)};`, `--mono: ${stack(theme.fonts.mono)};`,
     `--display-weight: ${t.headlineWeight ?? 400};`, `--display-tracking: ${t.headlineTracking ?? '-0.018em'};`, `--display-case: ${t.headlineCase ?? 'none'};`,
@@ -125,9 +135,7 @@ export function themeCss(theme) {
     `--bg-image: ${bg.length ? bg.join(', ') : 'none'};`, `--grid-size: ${grid.size ?? 48}px;`,
     `--lights: ${l.lights === false ? 'none' : 'flex'};`, `--dot-shape: ${l.dotShape === 'square' ? '2px' : '50%'};`,
   );
-  if (l.background && grid.on !== false) vars.push(`--bg-size: auto, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);`);
-  else if (grid.on !== false) vars.push(`--bg-size: var(--grid-size) var(--grid-size);`);
-  else vars.push(`--bg-size: auto;`);
+  vars.push(`--bg-size: ${sizes.length ? sizes.join(', ') : 'auto'};`);
   css.push(`:root {\n  ${vars.join('\n  ')}\n}`);
   if (theme.logo) {
     const g = theme.logo; const at = (o) => ['size', 'left', 'right', 'top', 'bottom'].filter((k) => o?.[k] != null)
