@@ -9,8 +9,8 @@
       "where": "themes/assets/model-mondays/deck-title.png (title slide of microsoft/model-mondays data/assets/slides/S04-E01-MAI.pdf), sampled 2026-12-11"
     },
     {
-      "what": "Logo: the hexagon (gradient border) with the color splash, cut from the rendered title slide at 216 dpi using the hexagon image's own alpha mask; gold #E1CF8C and coral #D7847F sampled from the splash",
-      "where": "themes/assets/model-mondays/logo.png (from the S04-E01-MAI.pdf title slide)"
+      "what": "Logo: the hexagon (gradient border) with the color splash, as supplied by the project owner (model-mondays.png); gold #E1CF8C and coral #D7847F sampled from the splash",
+      "where": "themes/assets/model-mondays/logo.png (matches the S04 deck title slides)"
     },
     {
       "what": "Open Sans (humanist stand-in for Segoe UI, which the decks use but isn't open-licensed) and Cascadia Code (Microsoft, SIL OFL 1.1)",
